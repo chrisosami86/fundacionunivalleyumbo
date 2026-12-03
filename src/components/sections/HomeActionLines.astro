@@ -1,0 +1,172 @@
+---
+const actionLines = [
+    {
+        label: 'Educación',
+        title: 'Abrimos caminos hacia nuevas oportunidades.',
+        description: 'Impulsamos iniciativas que fortalecen el acceso a la educación, el aprendizaje y las oportunidades de formación para la comunidad.',
+        image: '/images/generadas/01.webp',
+        imageAlt: 'Imagen conceptual para Educación.',
+        cardClass: 'action-card-light',
+    },
+    {
+        label: 'Articulación',
+        title: 'Cuando conectamos esfuerzos, llegamos más lejos.',
+        description: 'Unimos capacidades de la academia, las instituciones y la comunidad para impulsar iniciativas que contribuyen al desarrollo de Yumbo.',
+        image: '/images/generadas/02.webp',
+        imageAlt: 'Imagen conceptual para Articulación.',
+        cardClass: 'action-card-dark',
+    },
+    {
+        label: 'Innovación',
+        title: 'Las ideas pueden transformar realidades.',
+        description: 'Promovemos iniciativas de investigación, innovación y transferencia de conocimiento que aportan al desarrollo del territorio.',
+        image: '/images/generadas/03.webp',
+        imageAlt: 'Imagen conceptual para Innovación.',
+        cardClass: 'action-card-red',
+    },
+];
+---
+
+<section class="relative overflow-hidden bg-[#FFFEFE] py-20 sm:py-28">
+    <div class="absolute left-0 top-20 size-40 -translate-x-1/2 rounded-full border border-[#CA1517]/20" aria-hidden="true"></div>
+    <div class="absolute right-0 top-0 h-48 w-48 translate-x-1/3 -translate-y-1/3 border border-[#333333]/10" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="max-w-2xl">
+            <p class="action-reveal text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-action-reveal style="--reveal-delay: 0ms">Ámbitos de trabajo</p>
+            <h2 class="action-reveal mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#333333] sm:text-5xl" data-action-reveal style="--reveal-delay: 120ms">
+                Líneas de acción
+            </h2>
+            <p class="action-reveal mt-5 max-w-xl text-xl font-medium leading-8 text-[#333333] sm:text-2xl sm:leading-9" data-action-reveal style="--reveal-delay: 240ms">
+                Conectamos conocimiento, capacidades y oportunidades para impulsar iniciativas que contribuyen al desarrollo de Yumbo.
+            </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-3">
+            {
+                actionLines.map((line, index) => (
+                    <article
+                        class:list={['action-card', line.cardClass, 'relative', 'flex', 'min-h-96', 'flex-col', 'overflow-hidden', 'p-7']}
+                        data-action-reveal
+                        style={`--reveal-delay: ${420 + index * 140}ms`}
+                    >
+                        <div class="action-image relative -mx-7 -mt-7 mb-7 aspect-[4/3] overflow-hidden">
+                            <img src={line.image} alt={line.imageAlt} class="size-full object-cover" loading="lazy" />
+                            
+                        </div>
+                        <span class="text-sm font-semibold uppercase tracking-[0.16em] text-current/65">{line.label}</span>
+                        <h3 class="mt-3 text-2xl font-semibold">{line.title}</h3>
+                        <p class="mt-4 leading-7 text-current/75">{line.description}</p>
+                    </article>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .action-card {
+        border: 1px solid rgb(51 51 51 / 0.15);
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 45px rgb(51 51 51 / 0.08);
+        transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease, border-color 350ms ease;
+    }
+
+    .action-card-light {
+        background: #fff;
+        color: #333;
+    }
+
+    .action-card-dark {
+        background: #333;
+        border-color: rgb(255 255 255 / 0.16);
+        color: #fffefe;
+    }
+
+    .action-card-red {
+        background: #ca1517;
+        border-color: #ca1517;
+        color: #fffefe;
+    }
+
+    .action-image {
+        background: linear-gradient(135deg, rgb(202 21 23 / 0.16), rgb(51 51 51 / 0.1));
+    }
+
+    .action-card-dark .action-image,
+    .action-card-red .action-image {
+        background: rgb(255 255 255 / 0.08);
+    }
+
+    .action-image img {
+        transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), filter 600ms ease;
+    }
+
+    .action-card:hover {
+        border-color: rgb(202 21 23 / 0.7);
+        box-shadow: 0 30px 65px rgb(51 51 51 / 0.22);
+        transform: translateY(-0.7rem);
+    }
+
+    .action-card:hover .action-image img {
+        filter: saturate(1.08);
+        transform: scale(1.06);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .is-ready {
+            opacity: 0;
+            transform: translateY(2rem);
+        }
+
+        .is-visible {
+            animation: action-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) both;
+        }
+    }
+
+    @keyframes action-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .action-card,
+        .action-image img,
+        .action-reveal {
+            animation: none;
+            transition: none;
+        }
+
+        .action-card:hover,
+        .action-card:hover .action-image img {
+            transform: none;
+        }
+    }
+</style>
+
+<script>
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-action-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const card = entry.target as HTMLElement;
+                    card.classList.add('is-visible');
+                    observer.unobserve(card);
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.35 },
+        );
+
+        revealItems.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+</script>
