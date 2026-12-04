@@ -1,0 +1,540 @@
+---
+// Sección "Proyectos destacados" de la portada.
+// Alternancia de tarjetas coherente con Líneas de acción:
+// blanca · gris carbón · roja corporativa. Todo enlaza a /projects.
+const ringRadius = 50;
+const ringCircumference = 2 * Math.PI * ringRadius;
+
+const pilotResults = [
+    { value: 80, label: 'de asistencia en talleres semanales.' },
+    { value: 40, label: 'de los beneficiarios de grado 11 accedieron a un cupo universitario.' },
+];
+---
+
+<section class="relative overflow-hidden bg-[#FFFEFE] py-20 sm:py-28">
+    <div class="absolute right-0 top-16 size-72 -translate-y-1/4 translate-x-1/3 rounded-full border border-[#CA1517]/15" aria-hidden="true"></div>
+    <div class="absolute -left-24 bottom-10 size-52 rounded-full border border-[#333333]/10" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <!-- Encabezado: título a la izquierda, texto a la derecha -->
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-10">
+            <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-projects-reveal style="--reveal-delay: 0ms">
+                    Nuestro trabajo
+                </p>
+                <h2 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#333333] sm:text-5xl" data-projects-reveal style="--reveal-delay: 100ms">
+                    Proyectos que transforman realidades
+                </h2>
+            </div>
+            <p class="text-lg leading-8 text-[#333333]/80 lg:max-w-lg lg:justify-self-end sm:text-xl" data-projects-reveal style="--reveal-delay: 200ms">
+                Cada iniciativa representa una oportunidad para conectar capacidades, impulsar el talento y construir nuevas posibilidades para nuestra comunidad.
+            </p>
+        </div>
+
+        <!-- Proyecto principal · Los de la 4 para la U (blanca) -->
+        <a href="/projects" class="project-card project-card-light group mt-12 grid overflow-hidden lg:grid-cols-2">
+            <div class="project-image relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full" data-projects-reveal style="--reveal-delay: 260ms">
+                <img
+                    src="/images/proyectos/la_4_para_la_u/01.webp"
+                    alt="Los de la 4 para la U: fortalecimiento de competencias en niños y jóvenes de la comuna 4."
+                    class="absolute inset-0 size-full object-cover"
+                    loading="lazy"
+                />
+            </div>
+
+            <div class="flex flex-col p-7 sm:p-10 lg:p-12" data-projects-reveal style="--reveal-delay: 420ms">
+                <span class="text-sm font-semibold uppercase tracking-[0.16em] text-current/60">Proyecto 01</span>
+                <h3 class="mt-3 text-2xl font-semibold sm:text-3xl">Los de la 4 para la U</h3>
+                <p class="mt-2 text-lg font-medium text-[#CA1517]">El talento de hoy construye el futuro de mañana.</p>
+                <p class="mt-4 leading-7 text-current/75">
+                    Fortalecemos las competencias del siglo XXI en niños y jóvenes de la comuna 4 de Yumbo, creando oportunidades de aprendizaje, creatividad y acercamiento a la educación superior.
+                </p>
+
+                <div class="mt-8">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-current/50">Resultados preliminares · fase piloto</span>
+                    <div class="mt-6 grid grid-cols-2 gap-8 sm:gap-12">
+                        {
+                            pilotResults.map((result) => {
+                                const target = ringCircumference * (1 - result.value / 100);
+                                return (
+                                    <div class="flex flex-col items-center gap-3">
+                                        <div
+                                            class="ring relative size-28 sm:size-32"
+                                            style={`--circ: ${ringCircumference}; --target: ${target.toFixed(3)}`}
+                                        >
+                                            <svg class="size-full" viewBox="0 0 120 120" aria-hidden="true">
+                                                <circle class="ring-track" cx="60" cy="60" r="50" />
+                                                <circle class="ring-progress" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" />
+                                            </svg>
+                                            <span class="ring-value absolute inset-0 grid place-items-center whitespace-nowrap text-2xl font-semibold sm:text-3xl">
+                                                <span data-count-to={result.value}>{result.value}</span> %
+                                            </span>
+                                        </div>
+                                        <span class="ring-label text-center text-sm leading-6 text-current/70">{result.label}</span>
+                                    </div>
+                                );
+                            })
+                        }
+                    </div>
+                </div>
+
+                <span class="project-link mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold">
+                    Conoce más
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-arrow size-5">
+                        <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Dos tarjetas equilibradas -->
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
+            <!-- After School (gris carbón) -->
+            <a
+                href="/projects"
+                class="project-card project-card-dark group flex flex-col overflow-hidden"
+                data-projects-reveal
+                style="--reveal-delay: 540ms"
+            >
+                <div class="project-image aspect-[4/3] overflow-hidden">
+                    <img
+                        src="/images/proyectos/after_school/05.webp"
+                        alt="After School."
+                        class="size-full object-cover"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="flex flex-1 flex-col p-7">
+                    <span class="text-sm font-semibold uppercase tracking-[0.16em] text-current/60">Proyecto 02</span>
+                    <h3 class="mt-3 text-2xl font-semibold">After School</h3>
+                    <p class="mt-4 leading-7 text-current/75">
+                        Espacio de creatividad y juego para niñas y niños de 4 a 6 años de la Comuna 4, donde la robótica despierta su imaginación e ingenio.
+                    </p>
+                    <p class="mt-4 leading-7 text-current/75">
+                        El Club de Robótica CHIQUILEGOS que hace parte del proyecto “Los de la 4 para la U”, en alianza con la Fundación Único, es un espacio
+                        de incentivo a la creatividad, imaginación e ingenio; destinado para niños y niñas entre 4 a 6 años, pertenecientes a la comuna 4 del municipio de Yumbo.
+                    </p>
+                    
+                    <span class="project-link mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold">
+                        Conoce más
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-arrow size-5">
+                            <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                        </svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Jóvenes Emprendedores (roja) -->
+            <a
+                href="/projects"
+                class="project-card project-card-red group flex flex-col overflow-hidden"
+                data-projects-reveal
+                style="--reveal-delay: 640ms"
+            >
+                <div class="project-image aspect-[4/3] overflow-hidden">
+                    <img
+                        src="/images/proyectos/jovenes_emprendedores/01.webp"
+                        alt="Jóvenes Emprendedores: iniciativa de emprendimiento juvenil en Yumbo."
+                        class="size-full object-cover"
+                        loading="lazy"
+                    />
+                </div>
+                <div class="flex flex-1 flex-col p-7">
+                    <span class="text-sm font-semibold uppercase tracking-[0.16em] text-current/60">Proyecto 03</span>
+                    <h3 class="mt-3 text-2xl font-semibold">Jóvenes Emprendedores</h3>
+                    <p class="mt-2 text-lg font-medium text-white">Ideas que emprenden. Futuros que crecen.</p>
+                    <p class="mt-4 leading-7 text-current/80">
+                        Impulsamos el talento de 30 jóvenes emprendedores de Yumbo, fortaleciendo sus competencias empresariales y habilidades para transformar sus ideas en iniciativas de negocio.
+                    </p>
+                    <div class="mt-6">
+                        <span class="block text-2xl font-semibold text-white">Capital semilla de hasta $10 millones</span>
+                        <span class="mt-2 block text-sm leading-6 text-current/70">Convocatoria de 2024, en convenio con la Secretaría de Desarrollo Económico de Yumbo.</span>
+                    </div>
+                    
+                    <span class="project-link mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold">
+                        Conoce más
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-arrow size-5">
+                            <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                        </svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Proyecto secundario · Camino para la U -->
+        <a
+            href="/projects"
+            class="project-secondary group mt-5 flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6"
+            data-projects-reveal
+            style="--reveal-delay: 720ms"
+        >
+            <div class="project-image w-full shrink-0 overflow-hidden sm:w-40">
+                <img
+                    src="/images/caminoalau.webp"
+                    alt="Camino para la U."
+                    class="aspect-[16/10] size-full object-cover"
+                    loading="lazy"
+                />
+            </div>
+            <div class="flex-1">
+                <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#333333]/50">También trabajamos en</span>
+                <h3 class="mt-1 text-xl font-semibold text-[#333333]">Camino para la U</h3>
+                <p class="mt-2 leading-7 text-[#333333]/70">
+                    Prepara a estudiantes de grado once para las Pruebas Saber y la transición a la educación posmedia, fortaleciendo competencias clave con estrategias innovadoras.
+                </p>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#CA1517]">
+                Conoce más
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-arrow size-5">
+                    <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                </svg>
+            </span>
+        </a>
+
+        <div class="mt-12 flex justify-center" data-projects-reveal style="--reveal-delay: 800ms">
+            <a
+                href="/projects"
+                class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#CA1517] px-7 text-base font-semibold text-white transition-colors hover:bg-[#a81113] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CA1517]"
+            >
+                Explorar todos los proyectos
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .project-card {
+        border: 1px solid transparent;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 45px rgb(51 51 51 / 0.08);
+        transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease, border-color 350ms ease;
+    }
+
+    .project-card-light {
+        background: #fff;
+        color: #333;
+        border-color: rgb(51 51 51 / 0.15);
+    }
+
+    .project-card-dark {
+        background: #333;
+        color: #fffefe;
+        border-color: rgb(255 255 255 / 0.16);
+    }
+
+    .project-card-red {
+        background: #ca1517;
+        color: #fffefe;
+        border-color: #ca1517;
+    }
+
+    .project-card-light .project-link {
+        color: #ca1517;
+    }
+
+    .project-card-dark .project-link,
+    .project-card-red .project-link {
+        color: #fffefe;
+    }
+
+    .project-image {
+        background: linear-gradient(135deg, rgb(202 21 23 / 0.16), rgb(51 51 51 / 0.1));
+    }
+
+    .project-card-dark .project-image,
+    .project-card-red .project-image {
+        background: rgb(255 255 255 / 0.08);
+    }
+
+    .project-image img {
+        transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), filter 600ms ease;
+    }
+
+    .project-card:hover,
+    .project-secondary:hover {
+        border-color: rgb(202 21 23 / 0.7);
+        box-shadow: 0 30px 65px rgb(51 51 51 / 0.22);
+        transform: translateY(-0.5rem);
+    }
+
+    .project-card-dark:hover {
+        border-color: rgb(255 255 255 / 0.35);
+    }
+
+    .project-card-red:hover {
+        border-color: rgb(255 255 255 / 0.4);
+    }
+
+    .project-card:hover .project-image img,
+    .project-secondary:hover .project-image img {
+        filter: saturate(1.08);
+        transform: scale(1.06);
+    }
+
+    .project-arrow {
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-arrow,
+    .project-secondary:hover .project-arrow {
+        transform: translateX(0.25rem);
+    }
+
+    .project-secondary {
+        background: #f7f6f5;
+        color: #333;
+        border: 1px solid rgb(51 51 51 / 0.08);
+        border-radius: 1.5rem;
+        box-shadow: 0 12px 30px rgb(51 51 51 / 0.05);
+        transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease, border-color 350ms ease;
+    }
+
+    .project-secondary .project-image {
+        border-radius: 1rem;
+    }
+
+    /* Anillos circulares (tarjeta blanca) */
+    .ring-track {
+        fill: none;
+        stroke: rgb(51 51 51 / 0.1);
+        stroke-width: 8;
+    }
+
+    .ring-progress {
+        fill: none;
+        stroke: #ca1517;
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-dasharray: var(--circ);
+        stroke-dashoffset: var(--target);
+    }
+
+    /* Circuito educativo (tarjeta gris carbón) */
+    .circuit-chip {
+       // fill: rgb(255 255 255 / 0.06);
+        //stroke: rgb(255 255 255 / 0.55);
+        //stroke-width: 1.5;
+    }
+
+    .circuit-line {
+        stroke: rgb(255 255 255 / 0.45);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 0;
+    }
+
+    .circuit-node {
+        fill: #fffefe;
+    }
+
+    .circuit-node-pulse {
+        fill: #ff6b6b;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    /* Barras ascendentes (tarjeta roja) */
+    .growth-bars {
+        height: 4rem;
+    }
+
+    .bar {
+        width: 0.625rem;
+        height: var(--h);
+        border-radius: 9999px;
+        background: rgb(255 255 255 / 0.4);
+        transform-origin: bottom;
+    }
+
+    .bar-accent {
+        background: rgb(255 255 255 / 0.95);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .is-ready {
+            opacity: 0;
+            transform: translateY(1.5rem);
+        }
+
+        .is-visible {
+            animation: project-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) both;
+        }
+
+        /* Anillos: dibujo del arco */
+        .is-ready .ring-progress {
+            stroke-dashoffset: var(--circ);
+        }
+
+        .is-visible .ring-progress {
+            animation: ring-fill 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+        }
+
+        /* Circuito: trazado y encendido progresivo */
+        .is-ready .circuit-line {
+            stroke-dashoffset: 1000;
+        }
+
+        .is-visible .circuit-line {
+            animation: circuit-draw 900ms ease both;
+        }
+
+        .is-ready .circuit-chip,
+        .is-ready .circuit-node {
+            opacity: 0;
+        }
+
+        .is-visible .circuit-chip {
+            animation: node-in 400ms ease 150ms both;
+        }
+
+        .is-visible .circuit-node {
+            animation: node-in 400ms ease var(--node-delay, 0ms) both;
+        }
+
+        .is-visible .circuit-node-pulse {
+            animation: node-in 400ms ease 650ms both, node-pulse 2.4s ease-in-out 1.3s infinite;
+        }
+
+        /* Barras: crecimiento escalonado */
+        .is-ready .bar {
+            transform: scaleY(0);
+        }
+
+        .is-visible .bar {
+            animation: bar-grow 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay, 0ms) both;
+        }
+    }
+
+    @keyframes project-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes ring-fill {
+        from {
+            stroke-dashoffset: var(--circ);
+        }
+
+        to {
+            stroke-dashoffset: var(--target);
+        }
+    }
+
+    @keyframes circuit-draw {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes node-in {
+        from {
+            opacity: 0;
+            transform: scale(0.6);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes node-pulse {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.8);
+            opacity: 0.55;
+        }
+    }
+
+    @keyframes bar-grow {
+        from {
+            transform: scaleY(0);
+        }
+
+        to {
+            transform: scaleY(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .project-card,
+        .project-secondary,
+        .project-image img,
+        .project-arrow,
+        .ring-progress,
+        .circuit-line,
+        .circuit-chip,
+        .circuit-node,
+        .circuit-node-pulse,
+        .bar {
+            animation: none;
+            transition: none;
+        }
+
+        .project-card:hover,
+        .project-card:hover .project-image img,
+        .project-secondary:hover,
+        .project-secondary:hover .project-image img,
+        .project-card:hover .project-arrow,
+        .project-secondary:hover .project-arrow {
+            transform: none;
+        }
+    }
+</style>
+
+<script>
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-projects-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Debe coincidir con el retardo del dibujo de los anillos en CSS.
+    const RING_DELAY_MS = 300;
+    const RING_DURATION_MS = 1400;
+
+    const animateCount = (el: HTMLElement) => {
+        const target = Number(el.dataset.countTo);
+        const start = performance.now();
+
+        const tick = (now: number) => {
+            const progress = Math.min((now - start) / RING_DURATION_MS, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+    };
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+
+                    item.querySelectorAll<HTMLElement>('[data-count-to]').forEach((el) => {
+                        if (el.dataset.counted) return;
+                        el.dataset.counted = 'true';
+                        window.setTimeout(() => animateCount(el), RING_DELAY_MS);
+                    });
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.25 },
+        );
+
+        revealItems.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+</script>
