@@ -1,0 +1,213 @@
+---
+// Sección "Consejo Directivo": cinta horizontal de logos con desplazamiento
+// continuo. Identidades y enlaces documentados en la implementación previa.
+// La cantidad de repeticiones se calcula en cliente para cubrir el ancho.
+const boardMembers = [
+    { src: '/images/logos_consejo/logo1.webp', name: 'Logo de la Gobernación del Valle del Cauca', href: 'https://www.valledelcauca.gov.co/' },
+    { src: '/images/logos_consejo/logo2.webp', name: 'Logo de la Universidad del Valle', href: 'https://www.univalle.edu.co/' },
+    { src: '/images/logos_consejo/logo3.webp', name: 'Logo de la Alcaldía de Yumbo', href: 'https://www.yumbo.gov.co/' },
+    { src: '/images/logos_consejo/logo4.webp', name: 'Logo de la Fundación Empresarial Para el Desarrollo de Yumbo (FEDY)', href: 'https://www.portal.fedy.org.co/' },
+    { src: '/images/logos_consejo/logo5.webp', name: 'Logo de la Cámara de Comercio de Cali', href: 'https://www.ccc.org.co/' },
+    { src: '/images/logos_consejo/logo6.webp', name: 'Logo de Comfandi', href: 'https://www.comfandi.com.co/' },
+    { src: '/images/logos_consejo/logo7.webp', name: 'Logo de Smurfit Westrock', href: 'https://www.smurfitkappa.com/co' },
+];
+---
+
+<section class="overflow-hidden bg-[#F2F2F0] py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <header class="mx-auto max-w-2xl text-center">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-board-reveal style="--reveal-delay: 0ms">
+                Gobierno institucional
+            </p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#333333] sm:text-5xl" data-board-reveal style="--reveal-delay: 100ms">
+                Consejo Directivo
+            </h2>
+            <p class="mt-5 text-lg leading-8 text-[#333333]/70 sm:text-xl" data-board-reveal style="--reveal-delay: 200ms">
+                Un equipo que orienta y acompaña el propósito institucional de la Fundación.
+            </p>
+        </header>
+    </div>
+
+    <div class="marquee mt-14" data-marquee>
+        <ul class="marquee-track" data-marquee-track>
+            {
+                boardMembers.map((member) => (
+                    <li class="marquee-item" data-marquee-item>
+                        <a href={member.href} target="_blank" rel="noopener noreferrer" class="board-tile marquee-link">
+                            <img src={member.src} alt={member.name} class="board-logo" loading="lazy" />
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>
+
+<style>
+    .marquee {
+        overflow: hidden;
+        padding-block: 1rem;
+    }
+
+    .marquee-track {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        animation: marquee 40s linear infinite;
+    }
+
+    .marquee-item {
+        flex-shrink: 0;
+        padding: 0 0.75rem;
+    }
+
+    .board-tile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: #ffffff;
+        border-radius: 1rem;
+        box-shadow: 0 2px 12px rgb(51 51 51 / 0.06);
+    }
+
+    .board-logo {
+        width: 4rem;
+        height: 4rem;
+        object-fit: contain;
+        opacity: 0.72;
+        transition: opacity 250ms ease, transform 250ms ease, filter 250ms ease;
+    }
+
+    @media (min-width: 640px) {
+        .board-logo {
+            width: 5rem;
+            height: 5rem;
+        }
+    }
+
+    .marquee-link:focus-visible {
+        outline: 2px solid #ca1517;
+        outline-offset: 4px;
+    }
+
+    .marquee-link:hover .board-logo,
+    .marquee-link:focus-visible .board-logo {
+        opacity: 1;
+        transform: scale(1.06);
+        filter: drop-shadow(0 6px 14px rgb(51 51 51 / 0.16));
+    }
+
+    @keyframes marquee {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Pausa con hover solo en dispositivos con cursor; el foco pausa siempre */
+    .marquee:focus-within .marquee-track {
+        animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .is-ready {
+            opacity: 0;
+            transform: translateY(1.5rem);
+        }
+
+        .is-visible {
+            animation: board-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay) both;
+        }
+    }
+
+    @keyframes board-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+            animation: none;
+        }
+
+        .board-logo {
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-board-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.25 },
+        );
+
+        revealItems.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+
+    // Duplica dinámicamente los logos para cubrir el ancho disponible.
+    const marquee = document.querySelector<HTMLElement>('[data-marquee]');
+    const track = document.querySelector<HTMLElement>('[data-marquee-track]');
+    const baseItems = track ? Array.from(track.querySelectorAll<HTMLElement>('[data-marquee-item]')) : [];
+
+    const fillTrack = () => {
+        if (!marquee || !track || baseItems.length === 0) return;
+
+        // Quita los clones previos para recalcular con el ancho actual.
+        track.querySelectorAll<HTMLElement>('[data-marquee-clone]').forEach((el) => el.remove());
+
+        const containerWidth = marquee.clientWidth;
+        const setWidth = track.scrollWidth;
+
+        if (!containerWidth || !setWidth) return;
+
+        // Número de secuencias necesarias: el desplazamiento -50 % debe aterrizar
+        // en una frontera de secuencia; por eso se usa un número par de grupos.
+        const sets = Math.max(2, 2 * Math.ceil(containerWidth / setWidth));
+
+        for (let i = 1; i < sets; i++) {
+            baseItems.forEach((item) => {
+                const clone = item.cloneNode(true) as HTMLElement;
+                clone.setAttribute('data-marquee-clone', '');
+                clone.setAttribute('aria-hidden', 'true');
+                clone.querySelector('a')?.setAttribute('tabindex', '-1');
+                clone.querySelector('img')?.setAttribute('alt', '');
+                track.appendChild(clone);
+            });
+        }
+    };
+
+    fillTrack();
+
+    let resizeTimer: number;
+    window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(fillTrack, 150);
+    });
+</script>
