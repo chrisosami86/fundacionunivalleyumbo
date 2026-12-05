@@ -6,29 +6,73 @@
 const milestones = [
     {
         year: '1994',
+        icon: 'building',
         title: 'El comienzo de un propósito',
         description: 'Se constituye la Fundación con la participación de representantes de la Gobernación, la Universidad del Valle, el Municipio de Yumbo, el sector privado y la sociedad civil, para impulsar la apertura de la sede universitaria en Yumbo.',
     },
     {
         year: '1996',
+        icon: 'pin',
         title: 'Un terreno para construir futuro',
         description: 'La Fundación adquiere 20 hectáreas con apoyo de la Gobernación del Valle y la Alcaldía de Yumbo.',
     },
     {
         year: '2010',
+        icon: 'gift',
         title: 'Un legado para la educación',
         description: 'La Fundación dona 71.369,47 m² a la Universidad del Valle.',
     },
     {
         year: '2017',
+        icon: 'graduation',
         title: 'Más oportunidades para los jóvenes',
         description: 'La ampliación de cobertura del SENA permite la apertura de programas técnicos laborales que beneficiaron a 1.135 jóvenes yumbeños.',
     },
     {
         year: '2019',
+        icon: 'book',
         title: 'Una visión educativa para Yumbo',
         description: 'La Mesa Intersectorial de Educación, de la cual hace parte la Fundación, entrega al municipio el Plan Maestro de Educación 2020–2034.',
     },
+];
+
+// Iconos de línea por hito (mismo lenguaje visual: trazo consistente).
+const icons = {
+    building: {
+        paths: ['M3 21h18', 'M4 21v-8l8-6 8 6v8', 'M9 21v-5h6v5', 'M7 13h.01', 'M17 13h.01'],
+        circles: [],
+    },
+    pin: {
+        paths: ['M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z'],
+        circles: [{ cx: 12, cy: 10, r: 2.5 }],
+    },
+    gift: {
+        paths: ['M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z', 'M12 8v12', 'M12 8H6.5A2.5 2.5 0 1 1 9 5.5C9.5 6.5 10 7 12 8Z', 'M12 8h5.5A2.5 2.5 0 1 0 15 5.5C14.5 6.5 14 7 12 8Z'],
+        circles: [],
+    },
+    graduation: {
+        paths: ['m2 9 10-5 10 5-10 5L2 9Z', 'M6 11.5V16c0 1.5 2.5 3 6 3s6-1.5 6-3v-4.5', 'M22 9v5.5'],
+        circles: [],
+    },
+    book: {
+        paths: ['M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z', 'M4 20a2 2 0 0 1 2-2h13'],
+        circles: [],
+    },
+};
+
+// Partículas geométricas: distribución irregular, colores institucionales.
+const particles = [
+    { shape: 'circle', color: 'red', size: '0.8rem', tx: '-2rem', ty: '-0.9rem', r: '20deg', d: '0ms' },
+    { shape: 'square', color: 'dark', size: '0.62rem', tx: '1.9rem', ty: '-1.1rem', r: '-18deg', d: '40ms' },
+    { shape: 'triangle', color: 'light', size: '0.88rem', tx: '-1.7rem', ty: '0.9rem', r: '30deg', d: '80ms' },
+    { shape: 'rhombus', color: 'red', size: '0.66rem', tx: '2rem', ty: '0.7rem', r: '15deg', d: '120ms' },
+    { shape: 'circle', color: 'light', size: '0.58rem', tx: '0.6rem', ty: '-2rem', r: '-25deg', d: '60ms' },
+    { shape: 'square', color: 'dark', size: '0.7rem', tx: '-0.7rem', ty: '2rem', r: '10deg', d: '100ms' },
+    { shape: 'triangle', color: 'red', size: '0.8rem', tx: '1.4rem', ty: '-1.8rem', r: '-12deg', d: '20ms' },
+    { shape: 'rhombus', color: 'light', size: '0.62rem', tx: '-1.9rem', ty: '-0.3rem', r: '22deg', d: '140ms' },
+    { shape: 'circle', color: 'dark', size: '0.55rem', tx: '0.9rem', ty: '1.8rem', r: '-15deg', d: '160ms' },
+    { shape: 'triangle', color: 'light', size: '0.7rem', tx: '-0.9rem', ty: '-1.9rem', r: '18deg', d: '90ms' },
+    { shape: 'square', color: 'red', size: '0.6rem', tx: '1.7rem', ty: '1.2rem', r: '-20deg', d: '50ms' },
 ];
 ---
 
@@ -70,7 +114,28 @@ const milestones = [
                             class:list={['history-item', index % 2 === 0 ? 'history-item-left' : 'history-item-right']}
                             data-history-item
                         >
-                            <span class="history-marker" aria-hidden="true"></span>
+                            <span class="history-marker" aria-hidden="true">
+                                {
+                                    particles.map((particle) => (
+                                        <span
+                                            class:list={['history-particle', `history-particle-${particle.shape}`, `history-particle-${particle.color}`]}
+                                            style={`--size: ${particle.size}; --tx: ${particle.tx}; --ty: ${particle.ty}; --r: ${particle.r}; --d: ${particle.d};`}
+                                        ></span>
+                                    ))
+                                }
+                                <svg
+                                    class="history-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    {icons[milestone.icon].paths.map((d) => <path d={d} />)}
+                                    {icons[milestone.icon].circles.map((circle) => <circle cx={circle.cx} cy={circle.cy} r={circle.r} />)}
+                                </svg>
+                            </span>
                             <div class="history-content">
                                 <span class="history-year block text-3xl font-bold leading-none tracking-tight text-[#CA1517] sm:text-4xl lg:text-5xl">
                                     {milestone.year}
@@ -154,19 +219,59 @@ const milestones = [
     }
 
     .history-marker {
-        display: block;
-        width: 0.875rem;
-        height: 0.875rem;
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
         border-radius: 9999px;
         background: #fffefe;
-        border: 2px solid rgb(51 51 51 / 0.3);
-        box-shadow: 0 0 0 0.3rem #fffefe;
-        transition: background-color 450ms ease, border-color 450ms ease;
+        box-shadow: 0 0 0 0.3rem #fffefe, 0 2px 6px rgb(51 51 51 / 0.08);
     }
 
-    .history-item.is-visible .history-marker {
+    .history-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: #ca1517;
+    }
+
+    .history-particle {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--size);
+        height: var(--size);
+        margin-left: calc(var(--size) / -2);
+        margin-top: calc(var(--size) / -2);
+        opacity: 0;
+    }
+
+    .history-particle-circle {
+        border-radius: 50%;
+    }
+
+    .history-particle-square {
+        border-radius: 1px;
+    }
+
+    .history-particle-triangle {
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .history-particle-rhombus {
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    .history-particle-red {
         background: #ca1517;
-        border-color: #ca1517;
+    }
+
+    .history-particle-dark {
+        background: #333333;
+    }
+
+    .history-particle-light {
+        background: #d9d6d3;
     }
 
     .history-item-left {
@@ -196,7 +301,7 @@ const milestones = [
             grid-column: 2;
             grid-row: 1;
             justify-self: center;
-            margin-top: 1.06rem;
+            margin-top: 0.625rem;
         }
 
         .history-content {
@@ -230,7 +335,7 @@ const milestones = [
         .history-marker {
             position: absolute;
             left: 0.9375rem;
-            top: 2.25rem;
+            top: 1.8125rem;
             transform: translateX(-50%);
         }
 
@@ -279,6 +384,19 @@ const milestones = [
         .history-item.is-visible .history-desc {
             animation: history-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 400ms) both;
         }
+
+        .history-item.is-ready .history-icon {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .history-item.is-visible .history-icon {
+            animation: history-icon-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+        }
+
+        .history-item.is-visible .history-particle {
+            animation: history-particle-out 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+        }
     }
 
     @keyframes history-header-reveal {
@@ -308,11 +426,36 @@ const milestones = [
         }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .history-marker {
-            transition: none;
+    @keyframes history-icon-in {
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes history-particle-out {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0) rotate(0deg) scale(0.3);
         }
 
+        30% {
+            opacity: 0.95;
+            transform: translate(0, 0) rotate(0deg) scale(1);
+        }
+
+        55% {
+            opacity: 0.85;
+            transform: translate(calc(var(--tx, 0rem) * 0.4), calc(var(--ty, 0rem) * 0.4)) rotate(calc(var(--r, 0deg) * 0.4)) scale(0.85);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translate(var(--tx, 0rem), var(--ty, 0rem)) rotate(var(--r, 0deg)) scale(0.15);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
         .history-line {
             transform: scaleY(1);
         }
