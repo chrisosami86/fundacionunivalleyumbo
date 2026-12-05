@@ -1,55 +1,128 @@
 ---
 import FacebookIcon from "./icons/facebookIcon.astro";
+
+const currentYear = new Date().getFullYear();
 ---
 
-<footer class="flex justify-center w-full bg-gray-700 text-white">
+<footer class="bg-[#333333] text-white">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+            <!-- Identidad -->
+            <div class="lg:col-span-4">
+                <img
+                    src="/images/logFunFooter2.webp"
+                    alt="Logo de la Fundación Mixta Politécnico Universidad del Valle Yumbo"
+                    class="h-10 w-auto"
+                    loading="lazy"
+                />
+                <p class="mt-5 max-w-xs text-base leading-7 text-white/70">
+                    Conectamos esfuerzos. Construimos oportunidades.
+                </p>
+            </div>
 
-    <div id="containerFooter" class="flex flex-col items-center justify-around lg:flex-row w-full gap-5 m-10 " >
-        
-        <div class="w-full">
-            <img id="imgLogoFooter" src="/images/logFunFooter3.webp" alt="Logo de La Fundación Mixta Politécnico Universidad del Valle Yumbo - Logo Fundación Univalle Yumbo" >
-        </div>
+            <!-- Contacto -->
+            <div class="lg:col-span-4">
+                <h3 class="footer-heading">Contacto</h3>
+                <ul class="mt-5 space-y-4 text-base">
+                    <li>
+                        <span class="block text-sm text-white/50">Dirección</span>
+                        <a
+                            href="https://maps.app.goo.gl/wWWxZdmvXFpeX4WU7"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="footer-link"
+                        >
+                            Calle 3N #2N-17 Yumbo, Valle del Cauca
+                        </a>
+                    </li>
+                    <li>
+                        <span class="block text-sm text-white/50">PBX</span>
+                        <span class="text-white/80">+57 (602) 321 2100 ext 6809</span>
+                    </li>
+                    <li>
+                        <span class="block text-sm text-white/50">Correo electrónico</span>
+                        <a href="mailto:fundacion.univalleyumbo@correounivalle.edu.co" class="footer-link">
+                            fundacion.univalleyumbo@correounivalle.edu.co
+                        </a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-sm text-white/50">Redes</span>
+                        <a
+                            href="https://www.facebook.com/profile.php?id=100006586291521&locale=es_LA"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Facebook de la Fundación Univalle Yumbo"
+                        >
+                            <FacebookIcon />
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-        <div class="border-b-1 border-b-white  lg:border-r-1 lg:border-r-white p-5 lg:border-b-0 lg:border-b-white py-2 px-5 w-[100%]">
-            <h1 class="text-3xl mb-5 text-center lg:text-left">Contacto</h1>
-            <ul class="text-center lg:text-left">
-                <li>Dirección:</li>
-                <li class="font-semibold mb-6"><a href="https://maps.app.goo.gl/wWWxZdmvXFpeX4WU7" target="_blank" >Calle 3N #2N-17 Yumbo, Valle del Cauca</a></li>
-                <li>PBX:</li>
-                <li class="font-semibold mb-6">+57 (602) 321 2100 ext 6809</li>
-                <li>Correo Electrónico:</li>
-                <li class="font-semibold mb-6">fundacion.univalleyumbo@correounivalle.edu.co</li>
-                <li>Nuestras redes:</li>
-                <li class="flex justify-center"> <a href="https://www.facebook.com/profile.php?id=100006586291521&locale=es_LA" target="_blank" ><FacebookIcon /></a></li>
-            </ul>
-        </div>
-
-        <div class="border-b-1 border-b-white  lg:border-r-1 lg:border-r-white p-5 lg:border-b-0 lg:border-b-white py-2 px-5 w-[60%] lg:self-start">
-            <h1 class="text-3xl mb-5 text-center lg:text-left">Enlaces Rapidos</h1>
-            <ul class="text-center lg:text-left">
-                <li class="mb-6"><a href="/" class="hover:border-b-1  hover:border-b-white ">Pagina Inicial</a></li>
-                <li class="mb-6"><a href="/about" class="hover:border-b-1  hover:border-b-white">Sobre Nosotros</a></li>
-                <li class="mb-6"><a href="/projects" class="hover:border-b-1  hover:border-b-white">Proyectos</a></li>
-                <li class="mb-6"><a href="financial" class="hover:border-b-1  hover:border-b-white">Estados Financieros</a></li>
-            </ul>
-        </div>
-
-        <div class="border-b-1 border-b-white  lg:border-r-0 lg:border-r-white p-5 lg:border-b-0 lg:border-b-white py-2 px-5 w-[50%] lg:self-start">
-            <h1 class="text-3xl mb-5 text-center lg:text-left">Legal</h1>
-            <ul class="text-center lg:text-left">
-                <li class="mb-6"><a href="/404" class="hover:border-b-1  hover:border-b-white ">Términos y Condiciones</a></li>
-                <li class="mb-6"><a href="/404" class="hover:border-b-1  hover:border-b-white ">Política de Privacidad</a></li>
-                <li class="mb-6"><a href="/404" class="hover:border-b-1  hover:border-b-white ">Licencia</a></li>
-                <!-- <li class="mb-6"><a href="" class="hover:border-b-1  hover:border-b-white ">Licencia por modificar</a></li> -->
-            </ul>
+            <!-- Navegación e información legal -->
+            <div class="md:col-span-2 lg:col-span-4">
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="footer-heading">Explora</h3>
+                        <ul class="mt-5 space-y-3 text-base">
+                            <li><a href="/" class="footer-link">Inicio</a></li>
+                            <li><a href="/about" class="footer-link">Sobre nosotros</a></li>
+                            <li><a href="/projects" class="footer-link">Proyectos</a></li>
+                            <li><a href="/financial" class="footer-link">Estados financieros</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="footer-heading">Legal</h3>
+                        <ul class="mt-5 space-y-3 text-base">
+                            <li><a href="/404" class="footer-link">Términos y condiciones</a></li>
+                            <li><a href="/404" class="footer-link">Política de privacidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- Franja inferior -->
+    <div class="border-t border-white/10">
+        <div class="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-10">
+            <p class="text-sm text-white/55">
+                © {currentYear} Fundación Mixta Politécnico Universidad del Valle Yumbo. Todos los derechos reservados.
+            </p>
+        </div>
+    </div>
 </footer>
 
-<div class="w-full py-4 flex justify-center flex-col items-center bg-gray-800 text-white text-lg p-6">
-    <p class="text-center">© 2025 Fundación Mixta Politécnico Universidad del Valle Yumbo.</p>
-    <p>Todos los derechos reservados.</p>
-</div>
+<style>
+    .footer-heading {
+        position: relative;
+        padding-bottom: 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #fffefe;
+    }
 
+    .footer-heading::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 2rem;
+        height: 2px;
+        background: #ca1517;
+    }
 
+    .footer-link {
+        color: rgb(255 255 255 / 0.75);
+        transition: color 200ms ease;
+    }
+
+    .footer-link:hover {
+        color: #ffffff;
+        text-decoration: underline;
+        text-decoration-color: #ca1517;
+        text-underline-offset: 3px;
+    }
+</style>
