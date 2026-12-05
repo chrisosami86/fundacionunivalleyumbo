@@ -1,0 +1,376 @@
+---
+// Sección "Historia institucional": línea de tiempo vertical editorial.
+// Hitos alternados a izquierda/derecha en escritorio, columna única en móvil.
+// La línea se dibuja progresivamente con el scroll y cada hito entra desde
+// su lado. El enlace dirige a la página existente "Sobre nosotros" (/about).
+const milestones = [
+    {
+        year: '1994',
+        title: 'El comienzo de un propósito',
+        description: 'Se constituye la Fundación con la participación de representantes de la Gobernación, la Universidad del Valle, el Municipio de Yumbo, el sector privado y la sociedad civil, para impulsar la apertura de la sede universitaria en Yumbo.',
+    },
+    {
+        year: '1996',
+        title: 'Un terreno para construir futuro',
+        description: 'La Fundación adquiere 20 hectáreas con apoyo de la Gobernación del Valle y la Alcaldía de Yumbo.',
+    },
+    {
+        year: '2010',
+        title: 'Un legado para la educación',
+        description: 'La Fundación dona 71.369,47 m² a la Universidad del Valle.',
+    },
+    {
+        year: '2017',
+        title: 'Más oportunidades para los jóvenes',
+        description: 'La ampliación de cobertura del SENA permite la apertura de programas técnicos laborales que beneficiaron a 1.135 jóvenes yumbeños.',
+    },
+    {
+        year: '2019',
+        title: 'Una visión educativa para Yumbo',
+        description: 'La Mesa Intersectorial de Educación, de la cual hace parte la Fundación, entrega al municipio el Plan Maestro de Educación 2020–2034.',
+    },
+];
+---
+
+<section class="relative overflow-hidden bg-[#FFFEFE] py-20 sm:py-28">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="history-grid absolute -right-8 top-0 h-80 w-1/2"></div>
+        <div class="absolute -left-28 top-24 size-80 rounded-full border border-[#CA1517]/10"></div>
+        <div class="absolute -right-24 bottom-16 size-64 rounded-full border border-[#333333]/8"></div>
+        <svg class="absolute left-10 top-32 hidden w-64 lg:block" viewBox="0 0 256 160" fill="none">
+            <path d="M8 152a120 120 0 0 1 240 0" stroke="rgb(202 21 23 / 0.1)" stroke-width="1.3" />
+            <circle cx="8" cy="152" r="3" fill="rgb(202 21 23 / 0.2)" />
+            <circle cx="248" cy="152" r="3" fill="rgb(51 51 51 / 0.12)" />
+        </svg>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <!-- Encabezado -->
+        <header class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-history-reveal style="--reveal-delay: 0ms">
+                NUESTRA HISTORIA
+            </p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#333333] sm:text-5xl" data-history-reveal style="--reveal-delay: 100ms">
+                Una trayectoria construida con propósito.
+            </h2>
+            <p class="mt-5 text-lg leading-8 text-[#333333]/70 sm:text-xl" data-history-reveal style="--reveal-delay: 200ms">
+                Desde nuestros primeros pasos hasta las iniciativas que siguen transformando oportunidades en Yumbo.
+            </p>
+        </header>
+
+        <!-- Línea de tiempo -->
+        <div class="history mt-16 sm:mt-20" data-history>
+            <div class="history-track" aria-hidden="true"></div>
+            <div class="history-line" data-history-line aria-hidden="true"></div>
+
+            <ol class="history-list">
+                {
+                    milestones.map((milestone, index) => (
+                        <li
+                            class:list={['history-item', index % 2 === 0 ? 'history-item-left' : 'history-item-right']}
+                            data-history-item
+                        >
+                            <span class="history-marker" aria-hidden="true"></span>
+                            <div class="history-content">
+                                <span class="history-year block text-3xl font-bold leading-none tracking-tight text-[#CA1517] sm:text-4xl lg:text-5xl">
+                                    {milestone.year}
+                                </span>
+                                <h3 class="history-title mt-4 text-xl font-semibold text-[#333333] sm:text-2xl">
+                                    {milestone.title}
+                                </h3>
+                                <p class="history-desc mt-3 text-base leading-7 text-[#333333]/70">
+                                    {milestone.description}
+                                </p>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+
+        <!-- Cierre -->
+        <div class="mt-16 max-w-xl sm:mt-20" data-history-reveal style="--reveal-delay: 0ms">
+            <span class="block h-px w-12 bg-[#CA1517]" aria-hidden="true"></span>
+            <h3 class="mt-6 text-2xl font-semibold tracking-[-0.02em] text-[#333333] sm:text-3xl">
+                Nuestra historia continúa.
+            </h3>
+            <p class="mt-3 text-lg leading-8 text-[#333333]/70">
+                Conoce más sobre nuestro recorrido institucional y los procesos que han contribuido al desarrollo de Yumbo.
+            </p>
+            <a
+                href="/about"
+                class="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-[#CA1517] px-7 text-base font-semibold text-white transition-colors hover:bg-[#a81113] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CA1517]"
+            >
+                Conoce nuestra historia
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .history-grid {
+        background-image:
+            linear-gradient(to right, rgb(51 51 51 / 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(51 51 51 / 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 76%);
+        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 76%);
+    }
+
+    .history {
+        position: relative;
+    }
+
+    .history-track,
+    .history-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        border-radius: 9999px;
+        z-index: 0;
+    }
+
+    .history-track {
+        background: rgb(51 51 51 / 0.12);
+    }
+
+    .history-line {
+        background: #ca1517;
+        transform: scaleY(1);
+        transform-origin: top;
+        will-change: transform;
+    }
+
+    .history-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .history-item {
+        position: relative;
+        z-index: 1;
+    }
+
+    .history-marker {
+        display: block;
+        width: 0.875rem;
+        height: 0.875rem;
+        border-radius: 9999px;
+        background: #fffefe;
+        border: 2px solid rgb(51 51 51 / 0.3);
+        box-shadow: 0 0 0 0.3rem #fffefe;
+        transition: background-color 450ms ease, border-color 450ms ease;
+    }
+
+    .history-item.is-visible .history-marker {
+        background: #ca1517;
+        border-color: #ca1517;
+    }
+
+    .history-item-left {
+        --history-dir: -2.5rem;
+    }
+
+    .history-item-right {
+        --history-dir: 2.5rem;
+    }
+
+    /* Escritorio: línea central y alternancia izquierda/derecha */
+    @media (min-width: 768px) {
+        .history-track,
+        .history-line {
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .history-item {
+            display: grid;
+            grid-template-columns: 1fr 4rem 1fr;
+            align-items: start;
+            padding-block: 2.25rem;
+        }
+
+        .history-marker {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: center;
+            margin-top: 1.06rem;
+        }
+
+        .history-content {
+            grid-row: 1;
+        }
+
+        .history-item-left .history-content {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .history-item-right .history-content {
+            grid-column: 3;
+            text-align: left;
+        }
+    }
+
+    /* Móvil: línea lateral y una sola columna */
+    @media (max-width: 767px) {
+        .history-track,
+        .history-line {
+            left: 0.9375rem;
+        }
+
+        .history-item {
+            --history-dir: -1.25rem;
+            padding-left: 3rem;
+            padding-block: 1.75rem;
+        }
+
+        .history-marker {
+            position: absolute;
+            left: 0.9375rem;
+            top: 2.25rem;
+            transform: translateX(-50%);
+        }
+
+        .history-content {
+            text-align: left;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-history-reveal].is-ready {
+            opacity: 0;
+            transform: translateY(1.25rem);
+        }
+
+        [data-history-reveal].is-visible {
+            animation: history-header-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+
+        .history-item.is-ready .history-content {
+            opacity: 0;
+            transform: translateX(var(--history-dir, -2.5rem));
+        }
+
+        .history-item.is-ready .history-year {
+            transform: scale(0.94);
+        }
+
+        .history-item.is-ready .history-title,
+        .history-item.is-ready .history-desc {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+
+        .history-item.is-visible .history-content {
+            animation: history-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+
+        .history-item.is-visible .history-year {
+            animation: history-year-in 650ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 150ms) both;
+        }
+
+        .history-item.is-visible .history-title {
+            animation: history-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 300ms) both;
+        }
+
+        .history-item.is-visible .history-desc {
+            animation: history-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 400ms) both;
+        }
+    }
+
+    @keyframes history-header-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes history-enter {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes history-year-in {
+        to {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes history-rise {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .history-marker {
+            transition: none;
+        }
+
+        .history-line {
+            transform: scaleY(1);
+        }
+    }
+</style>
+
+<script>
+    const items = document.querySelectorAll<HTMLElement>('[data-history-reveal], [data-history-item]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+                });
+            },
+            { rootMargin: '0px 0px -10% 0px', threshold: 0.25 },
+        );
+
+        items.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+
+    // Línea que se dibuja progresivamente conforme el visitante hace scroll.
+    const section = document.querySelector<HTMLElement>('[data-history]');
+    const line = document.querySelector<HTMLElement>('[data-history-line]');
+
+    if (section && line && !prefersReducedMotion) {
+        let ticking = false;
+
+        const updateLine = () => {
+            ticking = false;
+            const rect = section.getBoundingClientRect();
+            const viewportH = window.innerHeight;
+            const progress = Math.min(Math.max((viewportH - rect.top) / (viewportH * 0.7 + rect.height), 0), 1);
+
+            line.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+            if (progress >= 1) {
+                window.removeEventListener('scroll', onScroll);
+            }
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateLine);
+            }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateLine();
+    }
+</script>
