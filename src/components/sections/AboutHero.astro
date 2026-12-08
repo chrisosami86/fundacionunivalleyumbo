@@ -1,0 +1,81 @@
+---
+// Hero editorial de "Sobre nosotros": texto a la izquierda y fotografía
+// institucional a la derecha, con un detalle geométrico rojo discreto.
+---
+
+<section class="relative isolate overflow-hidden bg-[#F2F2F0] text-[#333333]">
+    <div class="mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:px-10">
+        <div class="grid items-center gap-12 md:grid-cols-2 lg:grid-cols-[0.45fr_0.55fr] lg:gap-16">
+            <!-- Contenido -->
+            <div class="max-w-xl">
+                <p class="about-eyebrow text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]">
+                    QUIÉNES SOMOS
+                </p>
+                <h1 class="about-title mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
+                    Somos parte de las oportunidades que transforman Yumbo.
+                </h1>
+                <p class="about-desc mt-6 max-w-lg text-lg leading-8 text-[#333333]/70">
+                    Articulamos esfuerzos entre la academia, las instituciones y la comunidad para impulsar iniciativas que contribuyen al desarrollo del territorio.
+                </p>
+            </div>
+
+            <!-- Fotografía -->
+            <div class="about-photo relative">
+                <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl bg-[#CA1517]" aria-hidden="true"></div>
+                <img
+                    src="/images/historia/2019.webp"
+                    alt="Infraestructura universitaria en Yumbo con mural artístico y vegetación"
+                    class="relative aspect-[4/3] w-full rounded-2xl object-cover object-center"
+                />
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        .about-eyebrow,
+        .about-title,
+        .about-desc {
+            animation: about-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .about-title {
+            animation-delay: 90ms;
+        }
+
+        .about-desc {
+            animation-delay: 180ms;
+        }
+
+        .about-photo {
+            animation: about-photo-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+    }
+
+    @keyframes about-enter {
+        from {
+            opacity: 0;
+            transform: translateY(1.5rem);
+            filter: blur(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+    }
+
+    @keyframes about-photo-enter {
+        from {
+            opacity: 0;
+            transform: translateY(1rem) scale(1.03);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+</style>
