@@ -1,0 +1,81 @@
+---
+// Sección "Quiénes somos": encabezado editorial y dos bloques de contenido.
+---
+
+<section class="bg-[#FFFEFE] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="max-w-3xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-who-reveal style="--reveal-delay: 0ms">
+                NUESTRA ESENCIA
+            </p>
+            <h2 class="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-[#333333] sm:text-4xl lg:text-5xl" data-who-reveal style="--reveal-delay: 90ms">
+                Una fundación que conecta capacidades para transformar el territorio.
+            </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:mt-14 md:grid-cols-2 md:gap-8">
+            <div class="rounded-2xl bg-[#F2F2F0] p-8 sm:p-10" data-who-reveal style="--reveal-delay: 180ms">
+                <span class="block h-1 w-10 rounded-full bg-[#CA1517]" aria-hidden="true"></span>
+                <h3 class="mt-5 text-xl font-semibold text-[#333333] sm:text-2xl">¿Quiénes somos?</h3>
+                <p class="mt-3 text-lg leading-8 text-[#333333]/70">
+                    Somos una entidad de derecho privado que impulsa el desarrollo social, educativo y cultural de Yumbo y sus alrededores.
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F2F2F0] p-8 sm:p-10" data-who-reveal style="--reveal-delay: 270ms">
+                <span class="block h-1 w-10 rounded-full bg-[#CA1517]" aria-hidden="true"></span>
+                <h3 class="mt-5 text-xl font-semibold text-[#333333] sm:text-2xl">¿Qué hacemos?</h3>
+                <p class="mt-3 text-lg leading-8 text-[#333333]/70">
+                    Apoyamos y articulamos iniciativas junto a la Universidad del Valle y otras entidades públicas y privadas, promoviendo oportunidades y contribuyendo al desarrollo del territorio.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        .is-ready {
+            opacity: 0;
+            transform: translateY(1.5rem);
+            filter: blur(8px);
+        }
+
+        .is-visible {
+            animation: who-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+    }
+
+    @keyframes who-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+    }
+</style>
+
+<script>
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-who-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.25 },
+        );
+
+        revealItems.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+</script>
