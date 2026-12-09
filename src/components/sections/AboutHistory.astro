@@ -1,0 +1,574 @@
+---
+// Sección "Historia de la Fundación": línea de tiempo vertical editorial.
+// Alimentada desde una única lista de hitos. Cada hito puede tener una
+// fotografía opcional; si no la tiene, se muestra un icono con partículas.
+
+const milestones = [
+    {
+        year: '1994',
+        title: 'El comienzo de un propósito',
+        description:
+            'Constitución de la Fundación con participación de representantes de la Gobernación, la Universidad, el Municipio, el sector privado y la sociedad civil, con el propósito de impulsar la apertura de la sede de la Universidad del Valle en Yumbo.',
+        image: '/images/historia/1994.webp',
+    },
+    {
+        year: '1996',
+        title: 'Un terreno para construir futuro',
+        description:
+            'La Fundación adquiere un terreno de 20 hectáreas con el apoyo de la Gobernación y la Alcaldía, dando un paso importante para el desarrollo de la sede universitaria.',
+        image: '/images/historia/1996.webp',
+    },
+    {
+        year: '1997',
+        title: 'Un paso hacia la reconstrucción',
+        description:
+            'La Fundación gestiona la reconstrucción de la sede. Para este propósito, la Asamblea aporta $70 millones y el Municipio de Yumbo $50 millones.',
+        image: '/images/historia/1997.webp',
+    },
+    {
+        year: '2010',
+        title: 'Un legado para la educación',
+        description:
+            'La Fundación dona 71.369,47 m² a la Universidad del Valle, contribuyendo al desarrollo de su sede en Yumbo.',
+        icon: 'gift',
+    },
+    {
+        year: '2012',
+        title: 'Oportunidades para las familias',
+        description: 'Convenio del programa Yumbeños Progresando, orientado a 1.500 familias en situación de pobreza extrema.',
+        image: '/images/historia/2012.webp',
+    },
+    {
+        year: '2014',
+        title: 'Impulso al desarrollo económico',
+        description: 'Convenio de apoyo a la gestión y estructuración de la Oficina de Desarrollo Económico del Municipio de Yumbo.',
+        image: '/images/historia/2014.webp',
+    },
+    {
+        year: '2015',
+        title: 'Nuevos espacios para la educación',
+        description:
+            'Gestión con el Municipio de Yumbo y la Universidad del Valle para la construcción y entrega del edificio de aulas y el Centro Deportivo Universitario, con una inversión municipal de $2.500 millones.',
+        image: '/images/historia/2015.webp',
+    },
+    {
+        year: '2017',
+        title: 'Más oportunidades para los jóvenes',
+        description: 'Ampliación de cobertura del SENA mediante programas técnicos laborales, beneficiando a 1.135 jóvenes yumbeños.',
+        image: '/images/historia/2017.webp',
+    },
+    {
+        year: '2019',
+        title: 'Una visión educativa para Yumbo',
+        description:
+            'La Mesa Intersectorial de Educación, de la que hace parte la Fundación, entrega el Plan Maestro de Educación 2020–2034.',
+        image: '/images/historia/2019.webp',
+    },
+    {
+        year: '2026',
+        title: 'Una Fundación que sigue construyendo oportunidades',
+        description:
+            'Actualmente, la Fundación continúa articulando esfuerzos y acompañando iniciativas educativas, sociales y culturales que contribuyen al desarrollo de Yumbo.',
+        image: '/images/historia/actualidad.png',
+        imageAlt: 'Equipo de trabajo de la Fundación',
+    },
+];
+
+// Iconos de línea para los hitos sin fotografía (mismo lenguaje visual: trazo consistente).
+const icons = {
+    gift: {
+        paths: ['M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z', 'M12 8v12', 'M12 8H6.5A2.5 2.5 0 1 1 9 5.5C9.5 6.5 10 7 12 8Z', 'M12 8h5.5A2.5 2.5 0 1 0 15 5.5C14.5 6.5 14 7 12 8Z'],
+        circles: [],
+    },
+    building: {
+        paths: ['M3 21h18', 'M4 21v-8l8-6 8 6v8', 'M9 21v-5h6v5', 'M7 13h.01', 'M17 13h.01'],
+        circles: [],
+    },
+    pin: {
+        paths: ['M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z'],
+        circles: [{ cx: 12, cy: 10, r: 2.5 }],
+    },
+    book: {
+        paths: ['M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z', 'M4 20a2 2 0 0 1 2-2h13'],
+        circles: [],
+    },
+    graduation: {
+        paths: ['m2 9 10-5 10 5-10 5L2 9Z', 'M6 11.5V16c0 1.5 2.5 3 6 3s6-1.5 6-3v-4.5', 'M22 9v5.5'],
+        circles: [],
+    },
+};
+
+// Partículas geométricas para el marcador con icono (distribución irregular).
+const particles = [
+    { shape: 'circle', color: 'red', size: '0.8rem', tx: '-2rem', ty: '-0.9rem', r: '20deg', d: '0ms' },
+    { shape: 'square', color: 'dark', size: '0.62rem', tx: '1.9rem', ty: '-1.1rem', r: '-18deg', d: '40ms' },
+    { shape: 'triangle', color: 'light', size: '0.88rem', tx: '-1.7rem', ty: '0.9rem', r: '30deg', d: '80ms' },
+    { shape: 'rhombus', color: 'red', size: '0.66rem', tx: '2rem', ty: '0.7rem', r: '15deg', d: '120ms' },
+    { shape: 'circle', color: 'light', size: '0.58rem', tx: '0.6rem', ty: '-2rem', r: '-25deg', d: '60ms' },
+    { shape: 'square', color: 'dark', size: '0.7rem', tx: '-0.7rem', ty: '2rem', r: '10deg', d: '100ms' },
+    { shape: 'triangle', color: 'red', size: '0.8rem', tx: '1.4rem', ty: '-1.8rem', r: '-12deg', d: '20ms' },
+    { shape: 'rhombus', color: 'light', size: '0.62rem', tx: '-1.9rem', ty: '-0.3rem', r: '22deg', d: '140ms' },
+];
+---
+
+<section class="relative overflow-hidden bg-[#F2F2F0] py-20 sm:py-28">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="at-grid absolute -right-8 top-0 h-80 w-1/2"></div>
+        <div class="absolute -left-28 top-24 size-80 rounded-full border border-[#CA1517]/10"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <header class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#CA1517]" data-at-reveal style="--reveal-delay: 0ms">
+                NUESTRA HISTORIA
+            </p>
+            <h2 class="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#333333] sm:text-5xl" data-at-reveal style="--reveal-delay: 100ms">
+                Los hitos que han marcado nuestro camino.
+            </h2>
+            <p class="mt-5 text-lg leading-8 text-[#333333]/70 sm:text-xl" data-at-reveal style="--reveal-delay: 200ms">
+                Una trayectoria de esfuerzos articulados que, desde 1994, ha contribuido al desarrollo de Yumbo.
+            </p>
+        </header>
+
+        <div class="at mt-16 sm:mt-20" data-at>
+            <div class="at-track" aria-hidden="true"></div>
+            <div class="at-line" data-at-line aria-hidden="true"></div>
+
+            <ol class="at-list">
+                {
+                    milestones.map((milestone, index) => (
+                        <li
+                            class:list={['at-item', index % 2 === 0 ? 'at-item-left' : 'at-item-right']}
+                            data-at-item
+                        >
+                            {
+                                milestone.icon ? (
+                                    <span class="at-marker at-marker-icon" aria-hidden="true">
+                                        {
+                                            particles.map((particle) => (
+                                                <span
+                                                    class:list={['at-particle', `at-particle-${particle.shape}`, `at-particle-${particle.color}`]}
+                                                    style={`--size: ${particle.size}; --tx: ${particle.tx}; --ty: ${particle.ty}; --r: ${particle.r}; --d: ${particle.d};`}
+                                                ></span>
+                                            ))
+                                        }
+                                        <svg
+                                            class="at-icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.7"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            {icons[milestone.icon].paths.map((d) => <path d={d} />)}
+                                            {icons[milestone.icon].circles.map((circle) => <circle cx={circle.cx} cy={circle.cy} r={circle.r} />)}
+                                        </svg>
+                                    </span>
+                                ) : (
+                                    <span class="at-marker at-marker-dot" aria-hidden="true"></span>
+                                )
+                            }
+
+                            <div class="at-content">
+                                <span class="at-year block text-3xl font-bold leading-none tracking-tight text-[#CA1517] sm:text-4xl lg:text-5xl">
+                                    {milestone.year}
+                                </span>
+                                <h3 class="at-title mt-4 text-xl font-semibold text-[#333333] sm:text-2xl">
+                                    {milestone.title}
+                                </h3>
+                                <p class="at-desc mt-3 text-base leading-7 text-[#333333]/70">
+                                    {milestone.description}
+                                </p>
+                                {
+                                    milestone.image && (
+                                        <div class="at-photo mt-5 overflow-hidden rounded-xl">
+                                            <img
+                                                src={milestone.image}
+                                                alt={milestone.imageAlt ?? ''}
+                                                loading="lazy"
+                                                class="aspect-[4/3] w-full object-cover"
+                                            />
+                                        </div>
+                                    )
+                                }
+                            </div>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+    </div>
+</section>
+
+<style>
+    .at-grid {
+        background-image:
+            linear-gradient(to right, rgb(51 51 51 / 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(51 51 51 / 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 76%);
+        mask-image: radial-gradient(ellipse at center, #000 30%, transparent 76%);
+    }
+
+    .at {
+        position: relative;
+    }
+
+    .at-track,
+    .at-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        border-radius: 9999px;
+        z-index: 0;
+    }
+
+    .at-track {
+        background: rgb(51 51 51 / 0.12);
+    }
+
+    .at-line {
+        background: #ca1517;
+        transform: scaleY(1);
+        transform-origin: top;
+        will-change: transform;
+    }
+
+    .at-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .at-item {
+        position: relative;
+        z-index: 1;
+    }
+
+    .at-marker {
+        position: relative;
+        display: grid;
+        place-items: center;
+    }
+
+    .at-marker-dot {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 9999px;
+        background: #ca1517;
+        box-shadow: 0 0 0 0.25rem #f2f2f0;
+    }
+
+    .at-marker-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 9999px;
+        background: #fffefe;
+        box-shadow: 0 0 0 0.25rem #fffefe, 0 2px 6px rgb(51 51 51 / 0.08);
+    }
+
+    .at-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: #ca1517;
+    }
+
+    .at-particle {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--size);
+        height: var(--size);
+        margin-left: calc(var(--size) / -2);
+        margin-top: calc(var(--size) / -2);
+        opacity: 0;
+    }
+
+    .at-particle-circle {
+        border-radius: 50%;
+    }
+
+    .at-particle-square {
+        border-radius: 1px;
+    }
+
+    .at-particle-triangle {
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .at-particle-rhombus {
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    }
+
+    .at-particle-red {
+        background: #ca1517;
+    }
+
+    .at-particle-dark {
+        background: #333333;
+    }
+
+    .at-particle-light {
+        background: #c9c5c1;
+    }
+
+    .at-item-left {
+        --at-dir: -2.5rem;
+    }
+
+    .at-item-right {
+        --at-dir: 2.5rem;
+    }
+
+    /* Escritorio: línea central y alternancia izquierda/derecha */
+    @media (min-width: 768px) {
+        .at-track,
+        .at-line {
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .at-item {
+            display: grid;
+            grid-template-columns: 1fr 4rem 1fr;
+            align-items: start;
+            padding-block: 2.25rem;
+        }
+
+        .at-marker {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: center;
+            margin-top: 0.625rem;
+        }
+
+        .at-content {
+            grid-row: 1;
+        }
+
+        .at-item-left .at-content {
+            grid-column: 1;
+            text-align: right;
+        }
+
+        .at-item-left .at-photo {
+            margin-left: auto;
+        }
+
+        .at-item-right .at-content {
+            grid-column: 3;
+            text-align: left;
+        }
+    }
+
+    /* Móvil: línea lateral y una sola columna */
+    @media (max-width: 767px) {
+        .at-track,
+        .at-line {
+            left: 0.9375rem;
+        }
+
+        .at-item {
+            padding-left: 3rem;
+            padding-block: 1.75rem;
+        }
+
+        .at-marker {
+            position: absolute;
+            left: 0.9375rem;
+            top: 1.8125rem;
+            transform: translateX(-50%);
+        }
+
+        .at-content {
+            text-align: left;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-at-reveal].is-ready {
+            opacity: 0;
+            transform: translateY(1.25rem);
+        }
+
+        [data-at-reveal].is-visible {
+            animation: at-header-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+
+        .at-item.is-ready .at-content {
+            opacity: 0;
+            transform: translateX(var(--at-dir, -2.5rem));
+        }
+
+        .at-item.is-ready .at-year {
+            transform: scale(0.94);
+        }
+
+        .at-item.is-ready .at-title,
+        .at-item.is-ready .at-desc,
+        .at-item.is-ready .at-photo {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+
+        .at-item.is-visible .at-content {
+            animation: at-enter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+
+        .at-item.is-visible .at-year {
+            animation: at-year-in 650ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 150ms) both;
+        }
+
+        .at-item.is-visible .at-title {
+            animation: at-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 300ms) both;
+        }
+
+        .at-item.is-visible .at-desc {
+            animation: at-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 400ms) both;
+        }
+
+        .at-item.is-visible .at-photo {
+            animation: at-photo-in 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 500ms) both;
+        }
+
+        .at-item.is-ready .at-icon {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .at-item.is-visible .at-icon {
+            animation: at-icon-in 600ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+        }
+
+        .at-item.is-visible .at-particle {
+            animation: at-particle-out 1100ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+        }
+    }
+
+    @keyframes at-header-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes at-enter {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes at-year-in {
+        to {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes at-rise {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes at-photo-in {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes at-icon-in {
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes at-particle-out {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0) rotate(0deg) scale(0.3);
+        }
+
+        30% {
+            opacity: 0.95;
+            transform: translate(0, 0) rotate(0deg) scale(1);
+        }
+
+        55% {
+            opacity: 0.85;
+            transform: translate(calc(var(--tx, 0rem) * 0.4), calc(var(--ty, 0rem) * 0.4)) rotate(calc(var(--r, 0deg) * 0.4)) scale(0.85);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translate(var(--tx, 0rem), var(--ty, 0rem)) rotate(var(--r, 0deg)) scale(0.15);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .at-line {
+            transform: scaleY(1);
+        }
+    }
+</style>
+
+<script>
+    const items = document.querySelectorAll<HTMLElement>('[data-at-reveal], [data-at-item]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+                });
+            },
+            { rootMargin: '0px 0px -10% 0px', threshold: 0.25 },
+        );
+
+        items.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+
+    // Línea que se dibuja progresivamente conforme el visitante hace scroll.
+    const section = document.querySelector<HTMLElement>('[data-at]');
+    const line = document.querySelector<HTMLElement>('[data-at-line]');
+
+    if (section && line && !prefersReducedMotion) {
+        let ticking = false;
+
+        const updateLine = () => {
+            ticking = false;
+            const rect = section.getBoundingClientRect();
+            const viewportH = window.innerHeight;
+            const progress = Math.min(Math.max((viewportH - rect.top) / (viewportH * 0.7 + rect.height), 0), 1);
+
+            line.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+            if (progress >= 1) {
+                window.removeEventListener('scroll', onScroll);
+            }
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateLine);
+            }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateLine();
+    }
+</script>

@@ -1,11 +1,10 @@
 ---
 import AboutHero from "../components/sections/AboutHero.astro";
+import AboutHistory from "../components/sections/AboutHistory.astro";
+import AboutIdentity from "../components/sections/AboutIdentity.astro";
 import AboutWhoWeAre from "../components/sections/AboutWhoWeAre.astro";
-import Misionyvision from "../components/misionyvision.astro";
 import ObjetivosComponent from "../components/objetivosComponent.astro";
 import PersonalComponent from "../components/personalComponent.astro";
-import Storycomponent from "../components/storycomponent.astro";
-import ValoresComponent from "../components/valoresComponent.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
@@ -14,13 +13,11 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     <AboutWhoWeAre />
 
-    <section class="w-full bg-red-800 text-white py-6"> 
-        <Storycomponent/>
-    </section>
+    <AboutIdentity />
 
-    <Misionyvision />
+    <AboutHistory />
+
     <ObjetivosComponent/>
-    <ValoresComponent />
 
     <section class="w-full bg-red-800">
         <section class="w-[80%] mx-auto  text-white text-xl p-4 flex flex-col">
