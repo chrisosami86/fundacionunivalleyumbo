@@ -487,53 +487,69 @@ const first = team[0];
             if (element) element.textContent = value;
         };
 
-        // Intercambio de información con un fundido breve.
-        const swapInfo = (data: DOMStringMap) => {
-            const apply = () => {
-                const name = document.querySelector<HTMLElement>('[data-team-name]');
-                const role = document.querySelector<HTMLElement>('[data-team-role]');
-                const desc = document.querySelector<HTMLElement>('[data-team-desc]');
-                const mName = document.querySelector<HTMLElement>('[data-team-mobile-name]');
-                const mRole = document.querySelector<HTMLElement>('[data-team-mobile-role]');
-                const mDesc = document.querySelector<HTMLElement>('[data-team-mobile-desc]');
+        // Precarga de fotografías para que estén listas antes de mostrarse.
+        const imageCache = new Map<string, Promise<void>>();
+        const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
-                setText(name, data.name ?? '');
-                setText(role, data.role ?? '');
-                setText(desc, data.desc ?? '');
-                setText(mName, data.name ?? '');
-                setText(mRole, data.role ?? '');
-                setText(mDesc, data.desc ?? '');
-            };
-
-            if (prefersReducedMotion) {
-                apply();
-                return;
+        const preloadImage = (src: string): Promise<void> => {
+            if (!imageCache.has(src)) {
+                imageCache.set(
+                    src,
+                    new Promise<void>((resolve) => {
+                        const image = new Image();
+                        image.src = src;
+                        image.decode().then(() => resolve(), () => resolve());
+                    }),
+                );
             }
-
-            [infoWrap, mobileInfoWrap].forEach((wrap) => wrap?.classList.add('is-switching'));
-            window.setTimeout(() => {
-                apply();
-                [infoWrap, mobileInfoWrap].forEach((wrap) => wrap?.classList.remove('is-switching'));
-            }, 220);
+            return imageCache.get(src)!;
         };
 
-        const swapPhoto = (img: HTMLImageElement | null, wrap: HTMLElement | null, src: string) => {
-            if (!img) return;
-            const apply = () => {
-                img.src = src;
-                img.alt = '';
-            };
+        let transitionToken = 0;
 
+        // Aplica el contenido de la selección (texto y fotografías) de forma atómica.
+        const applySelection = (data: DOMStringMap) => {
+            const name = document.querySelector<HTMLElement>('[data-team-name]');
+            const role = document.querySelector<HTMLElement>('[data-team-role]');
+            const desc = document.querySelector<HTMLElement>('[data-team-desc]');
+            const mName = document.querySelector<HTMLElement>('[data-team-mobile-name]');
+            const mRole = document.querySelector<HTMLElement>('[data-team-mobile-role]');
+            const mDesc = document.querySelector<HTMLElement>('[data-team-mobile-desc]');
+
+            setText(name, data.name ?? '');
+            setText(role, data.role ?? '');
+            setText(desc, data.desc ?? '');
+            setText(mName, data.name ?? '');
+            setText(mRole, data.role ?? '');
+            setText(mDesc, data.desc ?? '');
+
+            if (photo) {
+                photo.src = data.image ?? '';
+                photo.alt = '';
+            }
+            if (mobilePhoto) {
+                mobilePhoto.src = data.image ?? '';
+                mobilePhoto.alt = '';
+            }
+        };
+
+        // Transición: funde el contenido, espera a que la fotografía esté lista
+        // y vuelve a mostrarla. El token evita que un cambio anterior pise al actual.
+        const runTransition = async (data: DOMStringMap, token: number) => {
             if (prefersReducedMotion) {
-                apply();
+                applySelection(data);
                 return;
             }
 
-            wrap?.classList.add('is-switching');
-            window.setTimeout(() => {
-                apply();
-                wrap?.classList.remove('is-switching');
-            }, 280);
+            [infoWrap, mobileInfoWrap, photoWrap, mobilePhotoWrap].forEach((wrap) => wrap?.classList.add('is-switching'));
+
+            await Promise.all([wait(280), preloadImage(data.image ?? '')]);
+
+            if (token !== transitionToken) return;
+
+            applySelection(data);
+
+            [infoWrap, mobileInfoWrap, photoWrap, mobilePhotoWrap].forEach((wrap) => wrap?.classList.remove('is-switching'));
         };
 
         const updateNavState = () => {
@@ -554,13 +570,13 @@ const first = team[0];
 
             selectedIndex = nextIndex;
             const data = minis[selectedIndex].dataset;
+            const token = ++transitionToken;
 
-            swapInfo(data);
-            swapPhoto(photo, photoWrap, data.image ?? '');
-            swapPhoto(mobilePhoto, mobilePhotoWrap, data.image ?? '');
             updateMiniStates();
             scrollSelectedIntoView();
             updateNavState();
+
+            runTransition(data, token);
         };
 
         minis.forEach((button) => {
@@ -592,6 +608,11 @@ const first = team[0];
                 select(count - 1);
                 minis[selectedIndex].focus();
             }
+        });
+
+        // Precarga inicial de todas las fotografías para una navegación fluida.
+        minis.forEach((button) => {
+            preloadImage(button.dataset.image ?? '');
         });
 
         updateMiniStates();
