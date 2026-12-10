@@ -182,14 +182,20 @@ const particles = [
                                 </p>
                                 {
                                     milestone.image && (
-                                        <div class="at-photo mt-5 overflow-hidden rounded-xl">
+                                        <button
+                                            type="button"
+                                            class="at-photo"
+                                            data-at-photo
+                                            data-src={milestone.image}
+                                            data-alt={milestone.imageAlt ?? ''}
+                                            aria-label={`Ampliar fotografía — ${milestone.year}`}
+                                        >
                                             <img
                                                 src={milestone.image}
                                                 alt={milestone.imageAlt ?? ''}
                                                 loading="lazy"
-                                                class="aspect-[4/3] w-full object-cover"
                                             />
-                                        </div>
+                                        </button>
                                     )
                                 }
                             </div>
@@ -197,6 +203,19 @@ const particles = [
                     ))
                 }
             </ol>
+        </div>
+    </div>
+
+    <!-- Modal de ampliación de fotografías -->
+    <div class="at-modal" data-at-modal aria-hidden="true">
+        <div class="at-modal-backdrop" data-at-modal-close></div>
+        <div class="at-modal-dialog" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+            <img class="at-modal-img" src="" alt="" data-at-modal-img />
+            <button class="at-modal-close" type="button" aria-label="Cerrar imagen" data-at-modal-close>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
         </div>
     </div>
 </section>
@@ -314,6 +333,30 @@ const particles = [
         background: #c9c5c1;
     }
 
+    .at-photo {
+        display: block;
+        width: 100%;
+        margin-top: 1.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+    .at-photo img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 300ms ease;
+    }
+
+    .at-photo:hover img,
+    .at-photo:focus-visible img {
+        transform: scale(1.04);
+    }
+
     .at-item-left {
         --at-dir: -2.5rem;
     }
@@ -351,6 +394,10 @@ const particles = [
         .at-item-left .at-content {
             grid-column: 1;
             text-align: right;
+        }
+
+        .at-photo {
+            width: 78%;
         }
 
         .at-item-left .at-photo {
@@ -515,6 +562,81 @@ const particles = [
             transform: scaleY(1);
         }
     }
+
+    /* Modal de ampliación de fotografías */
+    .at-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 250ms ease, visibility 0s linear 250ms;
+    }
+
+    .at-modal.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 250ms ease, visibility 0s;
+    }
+
+    .at-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgb(51 51 51 / 0.88);
+    }
+
+    .at-modal-dialog {
+        position: relative;
+        z-index: 1;
+        max-width: min(92vw, 64rem);
+        transform: scale(0.96);
+        transition: transform 250ms ease;
+    }
+
+    .at-modal.is-open .at-modal-dialog {
+        transform: scale(1);
+    }
+
+    .at-modal-img {
+        display: block;
+        width: 100%;
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 0.75rem;
+        background: #333333;
+    }
+
+    .at-modal-close {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 9999px;
+        background: rgb(51 51 51 / 0.7);
+        color: #fffefe;
+        transition: background-color 200ms ease;
+    }
+
+    .at-modal-close:hover {
+        background: #ca1517;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .at-modal,
+        .at-modal-dialog {
+            transition: none;
+        }
+    }
 </style>
 
 <script>
@@ -571,4 +693,67 @@ const particles = [
         window.addEventListener('scroll', onScroll, { passive: true });
         updateLine();
     }
+
+    // Modal de ampliación de fotografías.
+    const modal = document.querySelector<HTMLElement>('[data-at-modal]');
+    const modalImg = document.querySelector<HTMLImageElement>('[data-at-modal-img]');
+    const modalCloseButtons = document.querySelectorAll<HTMLElement>('[data-at-modal-close]');
+    const photoTriggers = document.querySelectorAll<HTMLButtonElement>('[data-at-photo]');
+    let lastFocused: HTMLElement | null = null;
+
+    const openModal = (src: string, alt: string) => {
+        if (!modal || !modalImg) return;
+
+        modalImg.src = src;
+        modalImg.alt = alt || '';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lastFocused = document.activeElement as HTMLElement | null;
+        (modalCloseButtons[0] as HTMLElement | undefined)?.focus();
+    };
+
+    const closeModal = () => {
+        if (!modal) return;
+
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        lastFocused?.focus();
+    };
+
+    photoTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            openModal(trigger.dataset.src || '', trigger.dataset.alt || '');
+        });
+    });
+
+    modalCloseButtons.forEach((button) => {
+        button.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (!modal || !modal.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
+            closeModal();
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const focusable = modal.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])');
+            if (focusable.length === 0) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
 </script>
