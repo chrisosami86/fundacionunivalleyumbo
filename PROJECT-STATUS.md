@@ -3,7 +3,7 @@
 **Proyecto:** Rediseño web Fundación Mixta Politécnico Universidad del
 Valle Yumbo\
 **Versión:** 1.0\
-**Última actualización:** 7 de diciembre de 2026\
+**Última actualización:** 10 de diciembre de 2026\
 **Estado general:** En desarrollo\
 **Documento vivo:** actualizar después de cada tarea aprobada o cambio
 importante.
@@ -91,9 +91,12 @@ oportunidades."**
                                                   cuadrícula y lista de
                                                   archivos centralizada.
 
-  Sobre nosotros          Pendiente de            No forma parte de las
-                          revisión/rediseño       tareas terminadas hasta
-                                                  ahora.
+  Sobre nosotros          En desarrollo           Hero, esencia, identidad,
+                                                  historia, objetivos y
+                                                  equipo aprobados
+                                                  visualmente. Pendiente
+                                                  sección de cierre y
+                                                  revisión integral.
 
   Proyectos               Pendiente de            No forma parte de las
                           revisión/rediseño       tareas terminadas hasta
@@ -221,6 +224,48 @@ la estructura de la página.
 final de las cinco descargas, las pruebas responsive y el resultado de
 `pnpm build` si aún no se han anotado.
 
+### 4.5 Sobre nosotros
+
+**Estado:** en desarrollo. Las secciones implementadas hasta ahora están
+aprobadas visualmente; falta construir la sección de cierre y realizar la
+revisión integral de la página.
+
+Secciones terminadas y aprobadas visualmente:
+
+1. **Hero:** texto institucional a la izquierda y fotografía de la sede
+a la derecha. Fondo gris claro diferenciado del Navbar y capa roja
+desplazada hacia la derecha y abajo.
+2. **Nuestra esencia:** presentación breve de quiénes somos y qué hace
+la Fundación, organizada en dos bloques.
+3. **Nuestra identidad:** misión y visión en tarjetas independientes,
+seguidas de la sección de valores.
+4. **Historia:** línea de tiempo con hitos desde 1994 hasta 2026,
+separados cronológicamente. Incluye fotografías, imágenes ampliables en
+popup y una estructura preparada para agregar nuevos hitos.
+5. **Objetivos:** cinco objetivos institucionales en tarjetas numeradas.
+6. **Equipo de trabajo:** presentación grupal y selector interactivo de
+los 14 integrantes. En escritorio utiliza miniaturas verticales,
+información del integrante y fotografía principal; en móvil utiliza una
+vista compacta de una persona a la vez. Las fotografías principales y
+miniaturas se encuentran en `public/images/empleados/` y
+`public/images/empleados/foto_mini/`.
+
+El selector de equipo utiliza nombres de presentación (primer nombre y
+primer apellido), cargos y descripciones breves. Confirmar que la
+Fundación cuenta con las autorizaciones necesarias para publicar
+fotografías y datos del personal antes de la publicación definitiva.
+
+**Pendiente:**
+
+- Diseñar e implementar la sección de cierre de Sobre nosotros.
+- Revisar la página completa en escritorio, tablet y móvil.
+- Validar enlaces, animaciones, accesibilidad y consistencia visual.
+- Confirmar el resultado de `pnpm build` después de los cambios de esta
+  página.
+
+No modificar las secciones ya aprobadas salvo que se detecte un error o
+el usuario solicite un cambio.
+
 ## 5. Documentación del proyecto
 
 Los siguientes documentos forman parte de la documentación del trabajo:
@@ -250,6 +295,9 @@ Los siguientes documentos forman parte de la documentación del trabajo:
   `SPEC-008-Financial-Statements.md`                          Rediseño de Estados     Creado
                                                               financieros             
 
+  `SPEC-009-About-Us.md`                                      Estructura y diseño de   Creado
+                                                              Sobre nosotros          
+
   `PROJECT-STATUS.md`                                         Seguimiento global del  Este documento
                                                               proyecto                
   -----------------------------------------------------------------------------------------------------------
@@ -270,8 +318,10 @@ están guardados con otro nombre equivalente.
 
 ### Próximas tareas de diseño y contenido
 
--   [ ] Revisar y definir el alcance del rediseño de Sobre nosotros.
--   [ ] Revisar y definir el alcance del rediseño de Proyectos.
+-   [ ] Diseñar e implementar la sección de cierre de Sobre nosotros.
+-   [ ] Revisar y aprobar la página Sobre nosotros completa.
+-   [ ] Preparar el rediseño de Proyectos cuando el usuario termine de
+    validar la información institucional y de los proyectos.
 -   [ ] Validar textos, cifras, imágenes, logos, datos de contacto y
     permisos de publicación que estén pendientes.
 
@@ -312,12 +362,12 @@ están guardados con otro nombre equivalente.
 
 ## 8. Próximo paso recomendado
 
-Continuar con la revisión de la página **Sobre nosotros**. Antes de
-implementarla, revisar su contenido y estructura actuales, identificar
-qué información está validada y preparar su correspondiente SPEC.
+Continuar con la sección de cierre de la página **Sobre nosotros**.
+Construirla de forma aislada, sin modificar las secciones ya aprobadas.
+Después, revisar la página completa y actualizar este documento.
 
-No comenzar esa implementación hasta que el usuario revise y apruebe el
-documento de especificación.
+La página **Proyectos** queda para una etapa posterior, porque el usuario
+debe validar primero la información de los proyectos y sus contenidos.
 
 ## 9. Registro de actualizaciones
 
@@ -330,6 +380,12 @@ documento de especificación.
                                       SPEC-001 a SPEC-008 y los
                                       pendientes globales.
 
+  2026-12-10                          Se actualiza el avance de Sobre
+                                      nosotros: Hero, esencia, identidad,
+                                      historia, objetivos y equipo
+                                      aprobados visualmente. Queda
+                                      pendiente la sección de cierre y
+                                      la revisión integral de la página.
   -----------------------------------------------------------------------
 
 ------------------------------------------------------------------------

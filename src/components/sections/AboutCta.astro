@@ -1,0 +1,209 @@
+---
+// Sección "CTA de cierre" de /about: fondo rojo institucional, contenido a la
+// izquierda y una composición geométrica de nodos conectados a la derecha.
+// Composición distinta a la del CTA de la homepage (red de conexiones, no anillos).
+---
+
+<section class="relative overflow-hidden bg-[#CA1517] py-20 sm:py-28">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="acc-grid absolute -right-24 -top-24 h-96 w-96"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+            <!-- Texto -->
+            <div class="max-w-xl">
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-white/80" data-about-cta-reveal style="--reveal-delay: 0ms">
+                    SIGAMOS CONSTRUYENDO
+                </p>
+                <h2 class="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl" data-about-cta-reveal style="--reveal-delay: 90ms">
+                    Conectamos esfuerzos para construir nuevas oportunidades.
+                </h2>
+                <p class="mt-5 max-w-lg text-lg leading-8 text-white/85" data-about-cta-reveal style="--reveal-delay: 180ms">
+                    Conoce los proyectos e iniciativas con los que contribuimos al desarrollo de Yumbo.
+                </p>
+                <div class="mt-9" data-about-cta-reveal style="--reveal-delay: 280ms">
+                    <a
+                        href="/projects"
+                        class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-semibold text-[#CA1517] transition-colors hover:bg-[#fff1f0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                        Conoce nuestros proyectos
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5 transition-transform duration-300 group-hover:translate-x-1">
+                            <path d="M5 12h14" />
+                            <path d="m13 6 6 6-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Composición geométrica -->
+            <div class="acc-diagram relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-lg" data-about-cta-reveal style="--reveal-delay: 200ms">
+                <svg class="w-full" viewBox="0 0 480 440" fill="none" aria-hidden="true">
+                    <!-- Conexiones externas (anillo de nodos) -->
+                    <line class="acc-line acc-line-outer" x1="100" y1="90" x2="320" y2="75" pathLength="100" style="--d: 460ms" />
+                    <line class="acc-line acc-line-outer" x1="320" y1="75" x2="410" y2="185" pathLength="100" style="--d: 500ms" />
+                    <line class="acc-line acc-line-outer" x1="410" y1="185" x2="375" y2="335" pathLength="100" style="--d: 540ms" />
+                    <line class="acc-line acc-line-outer" x1="375" y1="335" x2="205" y2="385" pathLength="100" style="--d: 580ms" />
+                    <line class="acc-line acc-line-outer" x1="205" y1="385" x2="70" y2="300" pathLength="100" style="--d: 620ms" />
+                    <line class="acc-line acc-line-outer" x1="70" y1="300" x2="100" y2="90" pathLength="100" style="--d: 660ms" />
+
+                    <!-- Conexiones radiales (hacia el núcleo) -->
+                    <line class="acc-line" x1="240" y1="210" x2="100" y2="90" pathLength="100" style="--d: 300ms" />
+                    <line class="acc-line" x1="240" y1="210" x2="320" y2="75" pathLength="100" style="--d: 340ms" />
+                    <line class="acc-line" x1="240" y1="210" x2="410" y2="185" pathLength="100" style="--d: 380ms" />
+                    <line class="acc-line" x1="240" y1="210" x2="375" y2="335" pathLength="100" style="--d: 420ms" />
+                    <line class="acc-line" x1="240" y1="210" x2="205" y2="385" pathLength="100" style="--d: 460ms" />
+                    <line class="acc-line" x1="240" y1="210" x2="70" y2="300" pathLength="100" style="--d: 500ms" />
+
+                    <!-- Nodos -->
+                    <circle class="acc-node" cx="100" cy="90" r="7" style="--d: 600ms" />
+                    <circle class="acc-node" cx="320" cy="75" r="7" style="--d: 640ms" />
+                    <circle class="acc-node" cx="410" cy="185" r="7" style="--d: 680ms" />
+                    <circle class="acc-node" cx="375" cy="335" r="7" style="--d: 720ms" />
+                    <circle class="acc-node" cx="205" cy="385" r="7" style="--d: 760ms" />
+                    <circle class="acc-node" cx="70" cy="300" r="7" style="--d: 800ms" />
+
+                    <!-- Núcleo -->
+                    <circle class="acc-hub" cx="240" cy="210" r="13" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .acc-grid {
+        background-image:
+            linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+        mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+    }
+
+    .acc-line {
+        stroke: rgb(255 255 255 / 0.5);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+    }
+
+    .acc-line-outer {
+        stroke: rgb(255 255 255 / 0.28);
+    }
+
+    .acc-node {
+        fill: rgb(255 255 255 / 0.85);
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .acc-hub {
+        fill: #fffefe;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-about-cta-reveal].is-ready {
+            opacity: 0;
+            transform: translateY(1.25rem);
+        }
+
+        [data-about-cta-reveal].is-visible {
+            animation: acc-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        }
+
+        .acc-diagram.is-ready .acc-line {
+            stroke-dashoffset: 100;
+        }
+
+        .acc-diagram.is-ready .acc-node,
+        .acc-diagram.is-ready .acc-hub {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .acc-diagram.is-visible .acc-line {
+            animation: acc-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 400ms) both;
+        }
+
+        .acc-diagram.is-visible .acc-node {
+            animation: acc-pop 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 600ms) both,
+                acc-pulse 3.4s ease-in-out calc(var(--d, 600ms) + 600ms) infinite;
+        }
+
+        .acc-diagram.is-visible .acc-hub {
+            animation: acc-pop 600ms cubic-bezier(0.22, 1, 0.36, 1) 880ms both,
+                acc-pulse 3.4s ease-in-out 1.48s infinite;
+        }
+    }
+
+    @keyframes acc-reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes acc-draw {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes acc-pop {
+        from {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes acc-pulse {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.15);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .acc-line {
+            stroke-dashoffset: 0;
+        }
+    }
+</style>
+
+<script>
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-about-cta-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const item = entry.target as HTMLElement;
+                    item.classList.add('is-visible');
+                    observer.unobserve(item);
+                });
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.25 },
+        );
+
+        revealItems.forEach((item) => {
+            item.classList.add('is-ready');
+            observer.observe(item);
+        });
+    }
+</script>
