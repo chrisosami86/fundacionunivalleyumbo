@@ -3,8 +3,8 @@ import AboutHero from "../components/sections/AboutHero.astro";
 import AboutHistory from "../components/sections/AboutHistory.astro";
 import AboutIdentity from "../components/sections/AboutIdentity.astro";
 import AboutObjectives from "../components/sections/AboutObjectives.astro";
+import AboutTeam from "../components/sections/AboutTeam.astro";
 import AboutWhoWeAre from "../components/sections/AboutWhoWeAre.astro";
-import PersonalComponent from "../components/personalComponent.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
@@ -19,65 +19,6 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     <AboutObjectives />
 
-    <section class="w-full bg-red-800">
-        <section class="w-[80%] mx-auto  text-white text-xl p-4 flex flex-col">
-            <h1 class="font-bold text-4xl text-center p-4 my-6">Equipo de Trabajo</h1>
-            <div class="flex justify-around flex-wrap gap-6">
-                <PersonalComponent 
-                nombre="CONSTANZA PRADO" 
-                cargo="Profesional Administrativo"
-                imgPersona="/images/conny.webp"
-                profesion="Administradora de Empresas"
-                experiencia="Con mas de 15 años de experiencia"/>
-    
-                <PersonalComponent 
-                nombre="ALEXA CAMILA TOVAR" 
-                cargo="Asistente Contable"  
-                imgPersona="/images/camila.webp"
-                profesion="Administradora de Empresas"
-                experiencia="Con mas de 10 años de experiencia"/><!-- y Administrativo -->
-    
-                <PersonalComponent 
-                nombre="DANIELA MANZANO" 
-                cargo="Auxiliar Contable"
-                imgPersona="/images/daniela.webp"
-                profesion="Técnico en Contabilización de Operaciones Financieras"
-                experiencia="Con mas de 6 años de experiencia"/>
-    
-                <PersonalComponent 
-                nombre="YELITZA GUERRA" 
-                cargo="Auxiliar Contable"
-                imgPersona="/images/yelitza.webp"
-                profesion="Técnico Laboral Contable"
-                experiencia="Con mas de 6 años de experiencia"/>
-    
-                <PersonalComponent 
-                nombre="ADRIANA ENRIQUEZ" 
-                cargo="Auxiliar Contable"
-                imgPersona="/images/adriana.webp"
-                profesion="Técnico en Auxiliar Contable "
-                experiencia="Con mas de 15 años de experiencia"/>
-    
-                <PersonalComponent 
-                nombre="MONICA CORAL" 
-                cargo="Apoyo Logístico"
-                imgPersona="/images/monica.webp"
-                profesion="Tecnóloga en Gestión Empresarial"
-                experiencia="Con mas de 10 años de experiencia"/>
-
-                <PersonalComponent 
-                nombre="CAROL DAYANNA MARIN" 
-                cargo="Auxiliar Contable"
-                imgPersona="/images/carol.webp"
-                profesion="Técnico en Contabilización de Operaciones Financieras"
-                experiencia="Con mas de 5 años de experiencia"/>
-    
-            </div>    
-            
-        </section>
-
-    </section>
-
-   
+    <AboutTeam />
 </MainLayout>
 
