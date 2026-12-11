@@ -3,7 +3,7 @@
 **Proyecto:** Rediseño web Fundación Mixta Politécnico Universidad del
 Valle Yumbo\
 **Versión:** 1.0\
-**Última actualización:** 10 de diciembre de 2026\
+**Última actualización:** 11 de diciembre de 2026\
 **Estado general:** En desarrollo\
 **Documento vivo:** actualizar después de cada tarea aprobada o cambio
 importante.
@@ -91,12 +91,12 @@ oportunidades."**
                                                   cuadrícula y lista de
                                                   archivos centralizada.
 
-  Sobre nosotros          En desarrollo           Hero, esencia, identidad,
-                                                  historia, objetivos y
-                                                  equipo aprobados
-                                                  visualmente. Pendiente
-                                                  sección de cierre y
-                                                  revisión integral.
+  Sobre nosotros          Terminada y aprobada    Todas las secciones,
+                          visualmente             incluido el selector de
+                                                  equipo, aprobadas.
+                                                  Selector corregido en
+                                                  producción; revisión
+                                                  integral global pendiente.
 
   Proyectos               Pendiente de            No forma parte de las
                           revisión/rediseño       tareas terminadas hasta
@@ -226,9 +226,9 @@ final de las cinco descargas, las pruebas responsive y el resultado de
 
 ### 4.5 Sobre nosotros
 
-**Estado:** en desarrollo. Las secciones implementadas hasta ahora están
-aprobadas visualmente; falta construir la sección de cierre y realizar la
-revisión integral de la página.
+**Estado:** terminada y aprobada visualmente. Todas las secciones están
+implementadas, incluida la sección de cierre. La revisión integral del
+sitio completo sigue pendiente.
 
 Secciones terminadas y aprobadas visualmente:
 
@@ -249,22 +249,34 @@ información del integrante y fotografía principal; en móvil utiliza una
 vista compacta de una persona a la vez. Las fotografías principales y
 miniaturas se encuentran en `public/images/empleados/` y
 `public/images/empleados/foto_mini/`.
+7. **CTA de cierre:** sección roja con el mensaje institucional y enlace
+hacia Proyectos.
 
 El selector de equipo utiliza nombres de presentación (primer nombre y
 primer apellido), cargos y descripciones breves. Confirmar que la
 Fundación cuenta con las autorizaciones necesarias para publicar
 fotografías y datos del personal antes de la publicación definitiva.
 
-**Pendiente:**
+#### Corrección del selector de equipo en producción
 
-- Diseñar e implementar la sección de cierre de Sobre nosotros.
-- Revisar la página completa en escritorio, tablet y móvil.
-- Validar enlaces, animaciones, accesibilidad y consistencia visual.
-- Confirmar el resultado de `pnpm build` después de los cambios de esta
-  página.
+Se corrigió un fallo intermitente en el cambio de fotografías. La
+implementación final conserva la arquitectura de doble `<img>` con
+crossfade y aplica estas medidas:
 
-No modificar las secciones ya aprobadas salvo que se detecte un error o
-el usuario solicite un cambio.
+- Se eliminó `loading="lazy"` de las imágenes principales.
+- El crossfade carga únicamente el selector visible (escritorio o móvil),
+  sin esperar imágenes de un selector oculto.
+- Se añadió un timeout de seguridad para evitar que una carga bloqueada
+  deje el selector sin responder.
+- Se conserva la protección frente a selecciones rápidas y la prioridad
+  de la última selección.
+
+**Estado de la corrección:** el usuario confirmó que el comportamiento
+quedó resuelto en producción.
+
+No modificar las secciones aprobadas salvo que se detecte un error o el
+usuario solicite un cambio. La revisión responsive, de enlaces,
+accesibilidad y consistencia se realizará en la revisión integral final.
 
 ## 5. Documentación del proyecto
 
@@ -310,18 +322,19 @@ están guardados con otro nombre equivalente.
 
 ### Prioridad alta
 
--   [ ] Confirmar que `pnpm build` finaliza correctamente después de los
-    cambios recientes.
+-   [ ] Confirmar que `pnpm build` finaliza correctamente en la revisión
+    integral final.
 -   [ ] Verificar todas las rutas con el Navbar compartido.
 -   [ ] Verificar las cinco descargas de Estados financieros.
 -   [ ] Revisar el comportamiento responsive de todas las páginas.
 
 ### Próximas tareas de diseño y contenido
 
--   [ ] Diseñar e implementar la sección de cierre de Sobre nosotros.
--   [ ] Revisar y aprobar la página Sobre nosotros completa.
--   [ ] Preparar el rediseño de Proyectos cuando el usuario termine de
-    validar la información institucional y de los proyectos.
+-   [ ] Diseñar e implementar la página Proyectos, última página pendiente
+    del rediseño.
+-   [ ] Validar previamente la información institucional y los contenidos
+    de los proyectos antes de definir su presentación.
+-   [ ] Revisar y aprobar la página Proyectos completa.
 -   [ ] Validar textos, cifras, imágenes, logos, datos de contacto y
     permisos de publicación que estén pendientes.
 
@@ -362,12 +375,10 @@ están guardados con otro nombre equivalente.
 
 ## 8. Próximo paso recomendado
 
-Continuar con la sección de cierre de la página **Sobre nosotros**.
-Construirla de forma aislada, sin modificar las secciones ya aprobadas.
-Después, revisar la página completa y actualizar este documento.
-
-La página **Proyectos** queda para una etapa posterior, porque el usuario
-debe validar primero la información de los proyectos y sus contenidos.
+Continuar con el rediseño de la página **Proyectos**, última página
+pendiente. Antes de diseñarla, validar la información y los contenidos
+de los proyectos. Después, realizar la revisión integral de todas las
+páginas y actualizar este documento con los resultados comprobados.
 
 ## 9. Registro de actualizaciones
 
@@ -380,12 +391,18 @@ debe validar primero la información de los proyectos y sus contenidos.
                                       SPEC-001 a SPEC-008 y los
                                       pendientes globales.
 
-  2026-12-10                          Se actualiza el avance de Sobre
+  2026-12-10                          Se registra el avance de Sobre
                                       nosotros: Hero, esencia, identidad,
-                                      historia, objetivos y equipo
-                                      aprobados visualmente. Queda
-                                      pendiente la sección de cierre y
-                                      la revisión integral de la página.
+                                      historia, objetivos y equipo.
+
+  2026-12-11                          Se marca Sobre nosotros como
+                                      terminada y aprobada visualmente.
+                                      Se documenta la corrección del
+                                      selector de empleados en producción
+                                      (doble imagen, carga del selector
+                                      visible y timeout). Proyectos queda
+                                      como última página pendiente antes
+                                      de la revisión integral.
   -----------------------------------------------------------------------
 
 ------------------------------------------------------------------------
