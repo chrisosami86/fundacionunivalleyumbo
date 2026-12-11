@@ -107,7 +107,7 @@ const team = [
 const first = team[0];
 ---
 
-<section class="relative isolate overflow-hidden bg-[#333333] text-[#FFFEFE] pb-15">
+<section class="relative isolate overflow-hidden bg-[#333333] text-[#FFFEFE] pb-15" data-team-section>
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <div class="team-grid absolute -left-24 top-0 h-96 w-96"></div>
     </div>
@@ -155,7 +155,7 @@ const first = team[0];
                     </svg>
                 </button>
 
-                <div class="team-minis" role="listbox" aria-label="Seleccionar integrante" data-team-minis>
+                <div class="team-minis p-2" role="listbox" aria-label="Seleccionar integrante" data-team-minis>
                     {
                         team.map((member, index) => (
                             <button
@@ -194,14 +194,16 @@ const first = team[0];
 
             <!-- C. Fotografía principal -->
             <div class="team-photo" aria-hidden="true">
-                <img data-team-image src={first.image} alt="" loading="lazy" />
+                <img class="is-active" data-team-image-a src={first.image} alt="" />
+                <img data-team-image-b alt="" />
             </div>
         </div>
 
         <!-- Selector de integrantes (móvil). -->
         <div class="mt-14 lg:hidden" data-team-mobile data-team-reveal style="--reveal-delay: 360ms">
             <div class="team-mobile-photo" data-team-mobile-photo>
-                <img data-team-mobile-image src={first.image} alt="" loading="lazy" />
+                <img class="is-active" data-team-mobile-image-a src={first.image} alt="" />
+                <img data-team-mobile-image-b alt="" />
             </div>
 
             <div class="mt-6" data-team-mobile-info>
@@ -338,12 +340,14 @@ const first = team[0];
         object-position: center top;
         -webkit-mask-image: linear-gradient(to right, transparent, #000 24%);
         mask-image: linear-gradient(to right, transparent, #000 24%);
+        opacity: 0;
+        transform: translateX(12px);
         transition: opacity 280ms ease, transform 280ms ease;
     }
 
-    .team-photo.is-switching img {
-        opacity: 0;
-        transform: translateX(12px);
+    .team-photo img.is-active {
+        opacity: 1;
+        transform: translateX(0);
     }
 
     /* Transición del bloque de información. */
@@ -367,18 +371,22 @@ const first = team[0];
     }
 
     .team-mobile-photo img {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center top;
         -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
         mask-image: linear-gradient(to bottom, #000 60%, transparent);
+        opacity: 0;
+        transform: translateY(10px);
         transition: opacity 280ms ease, transform 280ms ease;
     }
 
-    .team-mobile-photo.is-switching img {
-        opacity: 0;
-        transform: translateY(10px);
+    .team-mobile-photo img.is-active {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -442,13 +450,25 @@ const first = team[0];
     const prevButton = document.querySelector<HTMLButtonElement>('[data-team-prev]');
     const nextButton = document.querySelector<HTMLButtonElement>('[data-team-down]');
 
-    const photo = document.querySelector<HTMLImageElement>('[data-team-image]');
-    const photoWrap = document.querySelector<HTMLElement>('.team-photo');
+    const photoA = document.querySelector<HTMLImageElement>('[data-team-image-a]');
+    const photoB = document.querySelector<HTMLImageElement>('[data-team-image-b]');
     const infoWrap = document.querySelector<HTMLElement>('[data-team-info]');
 
-    const mobilePhoto = document.querySelector<HTMLImageElement>('[data-team-mobile-image]');
-    const mobilePhotoWrap = document.querySelector<HTMLElement>('[data-team-mobile-photo]');
+    const mobilePhotoA = document.querySelector<HTMLImageElement>('[data-team-mobile-image-a]');
+    const mobilePhotoB = document.querySelector<HTMLImageElement>('[data-team-mobile-image-b]');
     const mobileInfoWrap = document.querySelector<HTMLElement>('[data-team-mobile-info]');
+
+    const desktopSelector = document.querySelector<HTMLElement>('[data-team-selector]');
+    const mobileSelector = document.querySelector<HTMLElement>('[data-team-mobile]');
+
+    // <img> actualmente visible y <img> trasero (para el crossfade).
+    let frontPhoto: HTMLImageElement | null = photoA;
+    let backPhoto: HTMLImageElement | null = photoB;
+    let frontMobile: HTMLImageElement | null = mobilePhotoA;
+    let backMobile: HTMLImageElement | null = mobilePhotoB;
+
+    // Cargas en curso por <img>, para cancelar una carga obsoleta.
+    const pendingLoads = new Map<HTMLImageElement, (ok: boolean) => void>();
     const mobilePrev = document.querySelector<HTMLButtonElement>('[data-team-mobile-prev]');
     const mobileNext = document.querySelector<HTMLButtonElement>('[data-team-mobile-next]');
     const mobileStatus = document.querySelector<HTMLElement>('[data-team-mobile-status]');
@@ -487,9 +507,8 @@ const first = team[0];
             if (element) element.textContent = value;
         };
 
-        // Precarga de fotografías para que estén listas antes de mostrarse.
+        // Precarga de fotografías (calienta la caché para que el crossfade sea instantáneo).
         const imageCache = new Map<string, Promise<void>>();
-        const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
         const preloadImage = (src: string): Promise<void> => {
             if (!imageCache.has(src)) {
@@ -497,8 +516,20 @@ const first = team[0];
                     src,
                     new Promise<void>((resolve) => {
                         const image = new Image();
+                        let settled = false;
+                        const done = () => {
+                            if (!settled) {
+                                settled = true;
+                                resolve();
+                            }
+                        };
+                        image.onload = done;
+                        image.onerror = done;
                         image.src = src;
-                        image.decode().then(() => resolve(), () => resolve());
+                        // Decodifica también para asegurar que esté lista al mostrarse.
+                        if (typeof image.decode === 'function') {
+                            image.decode().then(done, done);
+                        }
                     }),
                 );
             }
@@ -507,8 +538,8 @@ const first = team[0];
 
         let transitionToken = 0;
 
-        // Aplica el contenido de la selección (texto y fotografías) de forma atómica.
-        const applySelection = (data: DOMStringMap) => {
+        // Aplica únicamente el texto (nombre, cargo y descripción).
+        const applyText = (data: DOMStringMap) => {
             const name = document.querySelector<HTMLElement>('[data-team-name]');
             const role = document.querySelector<HTMLElement>('[data-team-role]');
             const desc = document.querySelector<HTMLElement>('[data-team-desc]');
@@ -522,34 +553,109 @@ const first = team[0];
             setText(mName, data.name ?? '');
             setText(mRole, data.role ?? '');
             setText(mDesc, data.desc ?? '');
-
-            if (photo) {
-                photo.src = data.image ?? '';
-                photo.alt = '';
-            }
-            if (mobilePhoto) {
-                mobilePhoto.src = data.image ?? '';
-                mobilePhoto.alt = '';
-            }
         };
 
-        // Transición: funde el contenido, espera a que la fotografía esté lista
-        // y vuelve a mostrarla. El token evita que un cambio anterior pise al actual.
-        const runTransition = async (data: DOMStringMap, token: number) => {
+        // Límite de seguridad: si una carga no termina en este tiempo, se descarta.
+        const LOAD_TIMEOUT_MS = 8000;
+
+        // Carga una imagen en un <img> y resuelve true cuando está cargada y
+        // decodificada, o false si falla o agota el tiempo. Cancela una carga
+        // pendiente previa del mismo elemento para no bloquear cambios rápidos.
+        const loadInto = (img: HTMLImageElement | null, src: string): Promise<boolean> => {
+            return new Promise((resolve) => {
+                if (!img) return resolve(false);
+
+                const prev = pendingLoads.get(img);
+                if (prev) prev(false);
+
+                let settled = false;
+                let timeoutId = 0;
+
+                const finish = (ok: boolean) => {
+                    if (settled) return;
+                    settled = true;
+                    pendingLoads.delete(img);
+                    window.clearTimeout(timeoutId);
+                    img.onload = null;
+                    img.onerror = null;
+                    resolve(ok);
+                };
+                pendingLoads.set(img, finish);
+
+                const decode = () => {
+                    if (typeof img.decode === 'function') {
+                        img.decode().then(() => finish(true), () => finish(false));
+                    } else {
+                        finish(true);
+                    }
+                };
+
+                img.onload = decode;
+                img.onerror = () => finish(false);
+                img.src = src;
+
+                timeoutId = window.setTimeout(() => finish(false), LOAD_TIMEOUT_MS);
+            });
+        };
+
+        // Determina qué selector está visible (el otro está en display: none).
+        const isDesktopVisible = () => {
+            return desktopSelector ? window.getComputedStyle(desktopSelector).display !== 'none' : false;
+        };
+
+        // Actualiza la imagen del selector oculto sin animación, para que no quede
+        // desactualizado al cambiar de breakpoint. No bloquea la transición visible.
+        const syncHidden = (src: string, useDesktop: boolean) => {
+            const hiddenFront = useDesktop ? frontMobile : frontPhoto;
+            if (hiddenFront) hiddenFront.src = src;
+        };
+
+        // Crossfade: solo se anima el selector visible. La imagen actual permanece
+        // visible mientras la nueva se carga y decodifica en el <img> trasero.
+        const runCrossfade = async (data: DOMStringMap, token: number) => {
+            const useDesktop = isDesktopVisible();
+            const front = useDesktop ? frontPhoto : frontMobile;
+            const back = useDesktop ? backPhoto : backMobile;
+
             if (prefersReducedMotion) {
-                applySelection(data);
+                applyText(data);
+                if (front) front.src = data.image ?? '';
+                syncHidden(data.image ?? '', useDesktop);
                 return;
             }
 
-            [infoWrap, mobileInfoWrap, photoWrap, mobilePhotoWrap].forEach((wrap) => wrap?.classList.add('is-switching'));
-
-            await Promise.all([wait(280), preloadImage(data.image ?? '')]);
-
+            // 1. Cargar la nueva imagen solo en el <img> trasero del selector visible.
+            const ok = await loadInto(back, data.image ?? '');
             if (token !== transitionToken) return;
 
-            applySelection(data);
+            // 2. Si la carga falló o agotó el tiempo, conservar la imagen actual.
+            if (!ok) return;
 
-            [infoWrap, mobileInfoWrap, photoWrap, mobilePhotoWrap].forEach((wrap) => wrap?.classList.remove('is-switching'));
+            // 3. Actualizar el texto con su fundido.
+            [infoWrap, mobileInfoWrap].forEach((wrap) => wrap?.classList.add('is-switching'));
+            window.setTimeout(() => {
+                if (token !== transitionToken) return;
+                applyText(data);
+                [infoWrap, mobileInfoWrap].forEach((wrap) => wrap?.classList.remove('is-switching'));
+            }, 220);
+
+            // 4. Crossfade del selector visible.
+            if (front && back) {
+                front.classList.remove('is-active');
+                back.classList.add('is-active');
+                if (useDesktop) {
+                    const tmp = frontPhoto;
+                    frontPhoto = backPhoto;
+                    backPhoto = tmp;
+                } else {
+                    const tmp = frontMobile;
+                    frontMobile = backMobile;
+                    backMobile = tmp;
+                }
+            }
+
+            // 5. Sincroniza el selector oculto (sin bloquear la transición visible).
+            syncHidden(data.image ?? '', useDesktop);
         };
 
         const updateNavState = () => {
@@ -576,7 +682,7 @@ const first = team[0];
             scrollSelectedIntoView();
             updateNavState();
 
-            runTransition(data, token);
+            runCrossfade(data, token);
         };
 
         minis.forEach((button) => {
@@ -610,10 +716,28 @@ const first = team[0];
             }
         });
 
-        // Precarga inicial de todas las fotografías para una navegación fluida.
-        minis.forEach((button) => {
-            preloadImage(button.dataset.image ?? '');
-        });
+        // Precarga de las 14 fotografías al entrar en la sección (sin bloquear el render).
+        const preloadAll = () => {
+            minis.forEach((button) => preloadImage(button.dataset.image ?? ''));
+        };
+
+        const section = document.querySelector<HTMLElement>('[data-team-section]');
+        if (section && 'IntersectionObserver' in window) {
+            const preloadObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            preloadAll();
+                            observer.disconnect();
+                        }
+                    });
+                },
+                { rootMargin: '400px 0px' },
+            );
+            preloadObserver.observe(section);
+        } else {
+            preloadAll();
+        }
 
         updateMiniStates();
         updateNavState();
